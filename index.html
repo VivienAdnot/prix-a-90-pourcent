@@ -28,6 +28,12 @@ p{margin:0 0 12px;max-width:66ch}
 .odds div{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:12px;padding:10px 0;border-top:1px solid var(--rule);font-size:18px}
 .odds span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .odds .sure{color:var(--red)}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 9em;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.st p{margin:0;font-size:16px}.st small{display:block;color:var(--mute);font-size:14px}
+.st input[type=number]{width:100%}.st select{width:100%}
+@media(max-width:560px){.st{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st p{grid-column:1/-1}}
+.tally{display:flex;flex-wrap:wrap;gap:12px 32px;padding:14px 0;border-top:2px solid var(--ink);font-size:18px}
+.tally b{font-size:clamp(26px,5vw,36px);color:var(--red);display:block;line-height:1.1}
 .rule{border-left:4px solid var(--red);padding:8px 0 8px 16px;font-size:19px;margin:14px 0}
 .step{font-size:15px;color:var(--blue);font-weight:600;margin:0 0 2px}
 .q{border-top:1px solid var(--rule);padding:22px 0}
@@ -67,6 +73,17 @@ details p{font-size:16px}
   <p id="out-why"></p>
  </div>
 </header>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Ce que veut dire « aller en commission »</h2>
+  <p>Les étapes, une par une, et qui s'en charge. Les durées sont des ordres de grandeur : corrigez-les. Les prénoms ne sont ni enregistrés ni envoyés.</p>
+  <div class="row"><label>Vous êtes<input type="text" id="pA" value="Personne A"></label><label>et<input type="text" id="pB" value="Personne B"></label></div>
+  <div id="steps"></div>
+  <div class="tally" id="tally"></div>
+  <p class="mute">Pendant tout ce temps, le dossier reste ouvert : les courriers à surveiller, les délais à tenir, le sujet qui revient à la maison.</p>
+ </div>
+</section>
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
@@ -119,7 +136,7 @@ const Q=[
  {id:'piece',st:'1. Les murs',walls:1,t:'Faudra-t-il repeindre les pièces abîmées en entier ?',d:'Débattable : un mur repeint seul peut jurer avec les autres, mais tous les murs ne sont pas abîmés. Si oui, on compte tous les murs de chaque pièce qui a au moins un mur abîmé, intacts compris.',type:'p',yes:0,c:70},
  {id:'prix',t:'Prix pour repeindre un m² de mur',d:'Le premier devis implique environ 43 €/m². Trois devis d\'artisans peuvent le faire baisser : réglez le curseur sur le prix que vous pensez obtenir.',type:'s',u:'€/m²',min:15,max:60,v:43},
  {id:'suit',st:'3. La commission et vous',t:'L\'agence suivra-t-elle l\'avis de la commission ?',d:'L\'avis n\'oblige pas. Si elle ne le suit pas, la retenue reste à 1 000 € et vous vous arrêtez là.',type:'p',yes:1,c:90},
- {id:'cout',t:'Combien ça vaut, pour vous, de ne pas vous embêter à aller jusqu\'en commission ?',d:'Des mois de courriers, de relances et de rendez-vous, avec un nouveau-né. Ce n\'est pas un frais : la commission est gratuite, sans avocat. Posez-vous la question : jusqu\'à combien d\'euros en plus seriez-vous prêts à payer pour que l\'histoire s\'arrête aujourd\'hui ? Chacun peut répondre de son côté : les réponses ne seront pas les mêmes.',type:'r',u:'€',lo:150,hi:800}
+ {id:'cout',t:'Combien ça vaut, pour vous, de ne pas vous embêter à aller jusqu\'en commission ?',d:'Relisez d\'abord « Ce que veut dire aller en commission », plus haut : les heures, qui les fait, les mois. Ce n\'est pas un frais : la commission est gratuite, sans avocat. Posez-vous la question : jusqu\'à combien d\'euros en plus seriez-vous prêts à payer pour que l\'histoire s\'arrête aujourd\'hui ? Chacun peut répondre de son côté : les réponses ne seront pas les mêmes.',type:'r',u:'€',lo:150,hi:800}
 ];
 const NAMES={piece:'Pièces entières ou non',suit:'L\'agence suit l\'avis',cout:'Ne pas aller en commission'};
 // Les murs, un par un. État : probabilité qu'il soit abîmé. Surfaces = estimations à remplacer.
@@ -128,6 +145,17 @@ let WAL=[['Salon','Mur 1',100,6,9],['Salon','Mur 2',100,6,9],['Salon','Mur 3',0,
 // Vos arguments : la liste se modifie dans la page. Valeurs de départ = suppositions, à régler.
 let LEV=[{n:'Usure de deux ans, dégât des eaux, devis non détaillé',lo:0,hi:20},{n:'Dépôt rendu tard, travaux jamais annoncés',lo:0,hi:15},{n:'Situation financière : réduction ou paiement étalé',lo:0,hi:15}],LID=0;
 LEV.forEach(l=>l.id='L'+(LID++));
+// Les étapes jusqu'à la commission. Heures et attentes : ordres de grandeur, à corriger.
+const STEPS=[
+ ['Rassembler les pièces','Bail, états des lieux d\'entrée et de sortie, photos, devis, échanges avec l\'agence.',2,'A'],
+ ['Écrire la lettre recommandée à l\'agence','La rédiger, l\'imprimer, aller à La Poste avec le bébé.',2,'A'],
+ ['Attendre la réponse, relancer','Souvent deux à quatre semaines, parfois sans réponse.',1,'A'],
+ ['Saisir la commission de conciliation','Le formulaire ou la lettre, les copies de toutes les pièces, un second recommandé.',3,'A'],
+ ['Attendre la convocation','Plusieurs semaines à quelques mois selon le département.',0,'A'],
+ ['Préparer la séance','Le dossier, les chiffres, les arguments, les photos imprimées.',3,'A'],
+ ['Aller à la séance','Un jour de semaine, en journée : trajet, attente, audience, garde du bébé ou bébé avec soi.',4,'2'],
+ ['Faire appliquer l\'avis','Relancer l\'agence pour qu\'elle rende l\'argent ; sinon, en rester là.',1,'A']
+].map(([t,d,h,w],i)=>({id:'E'+i,t,d,h,w}));
 const SURE=c=>c<=55?'aucune idée':c<=70?'plutôt':c<=90?'assez sûr':c<100?'presque certain':'certain';
 
 const wallBlock=`<p>Neuf à l'entrée, peinture arrachée par le scotch à la sortie. On repeint au moins des murs entiers : retoucher un bout de mur n'est pas une réparation sérieuse.</p><p class="mute">Un mur par ligne, intacts compris (ils comptent si la pièce entière est à repeindre). Surface nette, portes et fenêtres déduites, en fourchette. Les valeurs déjà remplies sont des estimations.</p><div id="walls"></div><button type="button" id="wall-add" class="add">+ Ajouter un mur</button><p class="eq" id="walls-eq"></p>`;
@@ -140,6 +168,16 @@ document.getElementById('questions').insertAdjacentHTML('beforeend',Q.map(q=>{
 }).join('').replace('<p class="step" style="margin-top:22px">3.',levBlock+'<p class="step" style="margin-top:22px">3.'));
 const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value);
 
+function renderSteps(){
+ const A=esc($('pA').value||'Personne A'),B=esc($('pB').value||'Personne B');
+ $('steps').innerHTML=STEPS.map(e=>`<div class="st"><p>${e.t}<small>${e.d}</small></p><label>Heures<input type="number" id="${e.id}-h" value="${e.h}" min="0" inputmode="decimal"></label><label>Qui<select id="${e.id}-w"><option value="A"${e.w==='A'?' selected':''}>${A}</option><option value="B"${e.w==='B'?' selected':''}>${B}</option><option value="2"${e.w==='2'?' selected':''}>Les deux</option></select></label></div>`).join('');
+}
+function tally(){
+ for(const e of STEPS){e.h=Math.max(0,num(e.id+'-h')||0);e.w=$(e.id+'-w').value}
+ const A=$('pA').value||'Personne A',B=$('pB').value||'Personne B';
+ const hA=STEPS.reduce((t,e)=>t+(e.w!=='B'?e.h:0),0),hB=STEPS.reduce((t,e)=>t+(e.w!=='A'?e.h:0),0);
+ $('tally').innerHTML=`<div><b>${hA} h</b>${esc(A)}</div><div><b>${hB} h</b>${esc(B)}</div><div><b>2 recommandés</b>au minimum</div><div><b>3 à 6 mois</b>avant la fin, en ordre de grandeur</div>`;
+}
 function renderWal(){
  $('walls').innerHTML=WAL.map(w=>`<div class="q"><div class="row"><label style="flex:1 1 8em">Pièce<input type="text" id="${w.id}-r" value="${esc(w.r)}"></label><label style="flex:1 1 8em">Mur<input type="text" id="${w.id}-n" value="${esc(w.n)}"></label><label>État<select id="${w.id}-p">${ETATS.map(([p,l])=>`<option value="${p}"${p===w.p?' selected':''}>${l}</option>`).join('')}</select></label></div><div class="row"><label>Au moins<input type="number" id="${w.id}-lo" value="${w.lo}" inputmode="decimal"></label><label>Au plus (m²)<input type="number" id="${w.id}-hi" value="${w.hi}" inputmode="decimal"></label><button type="button" class="del" data-w="${w.id}" aria-label="Retirer ce mur">Retirer</button></div></div>`).join('');
 }
@@ -238,14 +276,17 @@ function draw(){
   :`Si vous ne devez préciser qu'une chose : <strong>${NM[best.k].toLowerCase()}</strong>. Selon sa vraie valeur, le montant à accepter va de ${eur(best.a)} à ${eur(best.b)}.`;
 }
 
-renderWal();renderLev();
-document.addEventListener('input',e=>{if(e.target.matches('input'))draw()});
+renderSteps();renderWal();renderLev();tally();
+document.addEventListener('input',e=>{if(!e.target.matches('input'))return;
+ if(e.target.id==='pA'||e.target.id==='pB'){const w=STEPS.map(x=>$(x.id+'-w').value),h=STEPS.map(x=>$(x.id+'-h').value);renderSteps();STEPS.forEach((x,i)=>{$(x.id+'-w').value=w[i];$(x.id+'-h').value=h[i]});tally();return}
+ if(e.target.id.startsWith('E')){tally();return}
+ draw()});
 document.addEventListener('click',e=>{
  if(e.target.id==='lev-add'){read();LEV.push({id:'L'+(LID++),n:'Nouvel argument',lo:0,hi:10});renderLev();draw();$(LEV[LEV.length-1].id+'-n').select()}
  if(e.target.id==='wall-add'){read();const last=WAL[WAL.length-1];WAL.push({id:'W'+(WID++),r:last?last.r:'Pièce',n:'Nouveau mur',p:100,lo:4,hi:7});renderWal();draw();$(WAL[WAL.length-1].id+'-n').select()}
  const d=e.target.closest('.del');if(d&&d.dataset.id){read();LEV=LEV.filter(l=>l.id!==d.dataset.id);renderLev();draw()}
  if(d&&d.dataset.w){read();WAL=WAL.filter(w=>w.id!==d.dataset.w);renderWal();draw()}});
-document.addEventListener('change',e=>{if(e.target.matches('select'))draw()});
+document.addEventListener('change',e=>{if(!e.target.matches('select'))return;if(e.target.id.startsWith('E'))tally();else draw()});
 document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;
  for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);draw()});
 draw();
