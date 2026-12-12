@@ -242,7 +242,10 @@ function draw(){
  const p0=rts.filter(x=>x>=CAP-5).length/N, ch=k=>k===1?'1 chance sur 10':`${k} chances sur 10`;
  const odd=[[1,gain(.1)],[3,gain(.3)],[5,gain(.5)]].filter(([k,g])=>g>0).map(([k,g])=>`<div><span>${ch(k)} d'économiser au moins</span><span>${eur(g)}</span></div>`);
  if(p0>=.05)odd.push(`<div><span>${ch(Math.max(1,Math.round(p0*10)))} de ne rien économiser : la retenue reste à 1 000 €</span><span>0 €</span></div>`);
- odd.push(`<div class="sure"><span>À coup sûr : des mois de courriers et de rendez-vous, qui valent pour vous environ</span><span>${eur(a.cout)}</span></div>`);
+ odd.push(`<div><span>En moyenne, vous économisez</span><span>${eur(CAP-a.ret)}</span></div>`);
+ odd.push(`<div class="sure"><span>Mais à coup sûr, vous payez en démarches (le prix que vous leur avez donné plus bas)</span><span>− ${eur(a.cout)}</span></div>`);
+ const net=CAP-a.ret-a.cout;
+ odd.push(`<div class="tot"><span>Bilan moyen de la commission</span><span style="color:${net<0?'var(--red)':'var(--blue)'}">${net<0?'− ':'+ '}${eur(Math.abs(net))}</span></div>`);
  $('odds').innerHTML=odd.join('');
  const pBelow=r.raw.filter((x,i)=>r.F[i]-x.cout<stop).length/N, need=Math.max(0,Math.round((stop-a.cout)/10)*10);
  $('out-rule').innerHTML=nowOk
