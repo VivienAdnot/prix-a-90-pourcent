@@ -195,9 +195,10 @@ function draw(){
   ['',eur(a.juste),'Le prix juste','Ce que coûte la remise en peinture, moins vos arguments, selon vos réponses.'],
   ['',eur(CAP),'Ce que demande l\'agence','Le montant à battre. Il ne peut que baisser.']];
  $('ladder').innerHTML=lad.map(([c,n,t,d])=>`<div class="${c}"><b>${n}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
+ const pBelow=r.raw.filter((x,i)=>r.F[i]-x.cout<stop).length/N, need=Math.max(0,Math.round((stop-a.cout)/10)*10);
  $('out-rule').innerHTML=nowOk
-  ? `<strong>Pourquoi accepter les 1 000 € tout de suite ?</strong> Faire baisser ce montant oblige à aller en commission : des mois de courriers et de rendez-vous, qui valent pour vous environ ${eur(a.cout)}. Ce que la commission ferait gagner sur la retenue ne compense ces mois-là qu'une fois sur 10.`
-  : `<strong>Pourquoi ${eur(stop)} et pas moins ?</strong> Pour descendre plus bas, il faudrait aller en commission : des mois de courriers et de rendez-vous, qui valent pour vous environ ${eur(a.cout)}. Sous ${eur(stop)}, ce que la commission ferait gagner en plus ne compense ces mois-là qu'une fois sur 10.`;
+  ? `<strong>Pourquoi accepter les 1 000 € tout de suite ?</strong> La commission ferait baisser la retenue dans ${Math.round(pBelow*10)} cas sur 10, mais presque jamais d'assez pour valoir les mois de courriers et de rendez-vous, qui valent pour vous environ ${eur(a.cout)}.`
+  : `<strong>Pourquoi ${eur(stop)} et pas moins ?</strong> La commission ferait mieux que ${eur(stop)} dans ${Math.round(pBelow*10)} cas sur 10. Mais pour valoir les mois de courriers et de rendez-vous (environ ${eur(a.cout)} pour vous), elle devrait descendre vers ${eur(need)}, et cela n'arrive qu'une fois sur 10.`;
  const pWin=r.F.filter(x=>x<CAP).length/N;
  $('out-why').textContent=`Aller en commission ne coûte rien en frais. En moyenne, la retenue tomberait à ${eur(a.ret)} au lieu de 1 000 €, soit ${eur(CAP-a.ret)} de gagnés, pour des démarches qui valent pour vous ${eur(a.cout)}. Tout compris, la commission vaut mieux qu'accepter les 1 000 € dans ${Math.round(pWin*10)} cas sur 10.`;
  // En face des 1 000 €
