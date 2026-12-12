@@ -114,9 +114,9 @@ const Q=[
  {id:'piece',st:'1. Les murs',walls:1,t:'Faudra-t-il repeindre les pièces abîmées en entier ?',d:'Débattable : un mur repeint seul peut jurer avec les autres, mais tous les murs ne sont pas abîmés. Si oui, on compte tous les murs de chaque pièce qui a au moins un mur abîmé, intacts compris.',type:'p',yes:0,c:70},
  {id:'prix',t:'Prix pour repeindre un m² de mur',d:'Le premier devis implique environ 43 €/m². Trois devis d\'artisans peuvent le faire baisser : réglez le curseur sur le prix que vous pensez obtenir.',type:'s',u:'€/m²',min:15,max:60,v:43},
  {id:'suit',st:'3. La commission et vous',t:'L\'agence suivra-t-elle l\'avis de la commission ?',d:'L\'avis n\'oblige pas. Si elle ne le suit pas, la retenue reste à 1 000 € et vous vous arrêtez là.',type:'p',yes:1,c:90},
- {id:'cout',t:'Combien valent, pour vous, les démarches évitées ?',d:'Des mois de courriers, de relances et de rendez-vous avec un nouveau-né. Ce n\'est pas un frais (la commission est gratuite, sans avocat) : c\'est la somme que vous paieriez pour que tout cela n\'existe pas.',type:'r',u:'€',lo:150,hi:800}
+ {id:'cout',t:'Combien ça vaut, pour vous, de ne pas vous embêter à aller jusqu\'en commission ?',d:'Des mois de courriers, de relances et de rendez-vous, avec un nouveau-né. Ce n\'est pas un frais : la commission est gratuite, sans avocat. Posez-vous la question : jusqu\'à combien d\'euros en plus seriez-vous prêts à payer pour que l\'histoire s\'arrête aujourd\'hui ? Chacun peut répondre de son côté : les réponses ne seront pas les mêmes.',type:'r',u:'€',lo:150,hi:800}
 ];
-const NAMES={piece:'Pièces entières ou non',suit:'L\'agence suit l\'avis',cout:'Valeur des démarches'};
+const NAMES={piece:'Pièces entières ou non',suit:'L\'agence suit l\'avis',cout:'Ne pas aller en commission'};
 // Les murs, un par un. État : probabilité qu'il soit abîmé. Surfaces = estimations à remplacer.
 const ETATS=[[100,'Abîmé'],[75,'Probablement abîmé'],[50,'Peut-être'],[25,'Probablement pas'],[0,'Intact']];
 let WAL=[['Salon','Mur 1',100,6,9],['Salon','Mur 2',100,6,9],['Salon','Mur 3',0,4,6],['Salon','Mur 4',0,4,6],['Chambre','Mur 1',100,5,7],['Chambre','Mur 2',50,5,7],['Chambre','Mur 3',0,3,5],['Chambre','Mur 4',0,3,5]].map(([r,n,p,lo,hi],i)=>({id:'W'+i,r,n,p,lo,hi})),WID=8;
@@ -196,10 +196,10 @@ function draw(){
   ['',eur(CAP),'Ce que demande l\'agence','Le montant à battre. Il ne peut que baisser.']];
  $('ladder').innerHTML=lad.map(([c,n,t,d])=>`<div class="${c}"><b>${n}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
  $('out-rule').innerHTML=nowOk
-  ? `<strong>Pourquoi accepter les 1 000 € tout de suite ?</strong> Faire baisser ce montant oblige à aller en commission : des mois de courriers et de rendez-vous, que vous estimez à environ ${eur(a.cout)}. Ce que la commission ferait gagner sur la retenue ne compense ces mois-là qu'une fois sur 10.`
-  : `<strong>Pourquoi ${eur(stop)} et pas moins ?</strong> Pour descendre plus bas, il faudrait aller en commission : des mois de courriers et de rendez-vous, que vous estimez à environ ${eur(a.cout)}. Sous ${eur(stop)}, ce que la commission ferait gagner en plus ne compense ces mois-là qu'une fois sur 10.`;
+  ? `<strong>Pourquoi accepter les 1 000 € tout de suite ?</strong> Faire baisser ce montant oblige à aller en commission : des mois de courriers et de rendez-vous, qui valent pour vous environ ${eur(a.cout)}. Ce que la commission ferait gagner sur la retenue ne compense ces mois-là qu'une fois sur 10.`
+  : `<strong>Pourquoi ${eur(stop)} et pas moins ?</strong> Pour descendre plus bas, il faudrait aller en commission : des mois de courriers et de rendez-vous, qui valent pour vous environ ${eur(a.cout)}. Sous ${eur(stop)}, ce que la commission ferait gagner en plus ne compense ces mois-là qu'une fois sur 10.`;
  const pWin=r.F.filter(x=>x<CAP).length/N;
- $('out-why').textContent=`Aller en commission ne coûte rien en frais. En moyenne, la retenue tomberait à ${eur(a.ret)} au lieu de 1 000 €, soit ${eur(CAP-a.ret)} de gagnés, pour des démarches que vous estimez à ${eur(a.cout)}. Tout compris, la commission vaut mieux qu'accepter les 1 000 € dans ${Math.round(pWin*10)} cas sur 10.`;
+ $('out-why').textContent=`Aller en commission ne coûte rien en frais. En moyenne, la retenue tomberait à ${eur(a.ret)} au lieu de 1 000 €, soit ${eur(CAP-a.ret)} de gagnés, pour des démarches qui valent pour vous ${eur(a.cout)}. Tout compris, la commission vaut mieux qu'accepter les 1 000 € dans ${Math.round(pWin*10)} cas sur 10.`;
  // En face des 1 000 €
  const sure=WAL.filter(w=>w.p===100).reduce((t,w)=>t+(w.lo+w.hi)/2,0);
  $('walls-eq').textContent=`Murs sûrement abîmés : environ ${Math.round(sure)} m². Surface moyenne repeinte, toutes réponses comprises : ${Math.round(a.surf)} m².`;
