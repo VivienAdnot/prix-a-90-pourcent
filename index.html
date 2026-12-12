@@ -308,7 +308,6 @@ function draw(){
  pr.map((x,i)=>[x-fl[i],i]).sort((u,w)=>w[0]-u[0]).forEach(([,i])=>{if(left>0){fl[i]++;left--}});
  const sc=k=>k===0?'moins de 1 sur 10':k===1?'1 chance sur 10':k+' chances sur 10';
  const odd=[];
- if(S90>5)odd.push(`<div><span>Le meilleur cas, 1 chance sur 10 : gagner ${eur(r10(S90))} ou plus</span><span style="color:var(--green)">${eur(r10(S90))}</span></div>`);
  odd.push(`<div><span>Gagner assez pour que ça vaille la peine : ${eur(r10(T))} ou plus (votre seuil)</span><span style="color:var(--green)">${sc(fl[0])}</span></div>`);
  odd.push(`<div><span>Gagner un peu : moins de ${eur(r10(T))}</span><span>${sc(fl[1])}</span></div>`);
  odd.push(`<div><span>Ne rien gagner : la retenue reste à 1 000 €, mais sans rien perdre en argent</span><span>${sc(fl[2])}</span></div>`);
