@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prix à 90 %</title>
-<meta name="description" content="Six questions pour trouver, dans un litige de fin de bail sur la peinture, le prix à partir duquel accepter et arrêter de se battre.">
+<meta name="description" content="Six questions pour trouver, dans un litige de fin de bail sur la peinture, le prix à partir duquel accepter et arrêter les démarches.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <style>
@@ -89,8 +89,8 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band how">
  <div class="wrap">
   <h2>Comment le prix est calculé</h2>
-  <p>Surface abîmée = 2 murs du salon + 1 mur de chambre + le second mur de chambre s'il est abîmé. Montant justifié = surface × prix au m² × (1 − abattement). Si l'agence suit l'avis de la commission, la retenue devient ce montant, plafonné à 1 000 € ; sinon elle reste à 1 000 €, et l'on s'arrête là. Coût de la bataille = retenue finale + la valeur en euros que vous donnez au temps et à la charge des démarches. Aucun frais n'y entre : la commission est gratuite et il n'y a pas d'avocat.</p>
-  <p><strong>Prix à 90 %</strong> = le prix tel que, dans 9 scénarios sur 10, se battre coûterait plus cher que de l'accepter. Plafonné à 1 000 €, la somme déjà retenue. Si l'agence propose ce prix ou moins, accepter est le bon choix 9 fois sur 10 : on accepte et on n'y revient pas.</p>
+  <p>Surface abîmée = 2 murs du salon + 1 mur de chambre + le second mur de chambre s'il est abîmé. Montant justifié = surface × prix au m² × (1 − abattement). Si l'agence suit l'avis de la commission, la retenue devient ce montant, plafonné à 1 000 € ; sinon elle reste à 1 000 €, et l'on s'arrête là. Coût du chemin commission = retenue finale + la valeur en euros que vous donnez au temps et à la charge des démarches. Aucun frais n'y entre : la commission est gratuite et il n'y a pas d'avocat.</p>
+  <p>En argent, la retenue ne dépasse jamais 1 000 € : aller en commission ne peut que la faire baisser. Mais les démarches ont un prix en temps et en tranquillité, que la question 6 convertit en euros. On compare donc deux chemins : accepter une offre (son montant, rien d'autre) ou aller en commission (la retenue finale plus la valeur des démarches).</p><p><strong>Prix à 90 %</strong> = le montant tel que, dans 9 scénarios sur 10, aller en commission ferait moins bien que de l'accepter, démarches comprises. Plafonné à 1 000 €, la somme déjà retenue. Si l'agence propose ce prix ou moins, accepter est le bon choix 9 fois sur 10 : on accepte et on n'y revient pas.</p>
   <p>Repères du dossier : le premier devis faisait environ 35 m² pour 1 500 €, soit environ 43 €/m² ; le second devis, 1 000 € « juste les murs abîmés », n'est pas détaillé et vient sans photos. À 43 €/m², 1 000 € correspondent à environ 23 m². Une tentative amiable est obligatoire avant tout tribunal sous 5 000 € (art. 750-1 du code de procédure civile) ; la commission de conciliation est gratuite et son avis n'oblige personne. Les 1 000 € sont un plafond de fait, pas de droit.</p>
   <p class="mute">Méthode : fourchettes calibrées à 90 % et simulation, d'après D. Hubbard, <em>How to Measure Anything</em>, chap. 5 à 7. Tirages à graine fixe : mêmes réponses, même prix.</p>
  </div>
@@ -114,7 +114,7 @@ const Q=[
  {id:'prix',t:'Quel prix au m² une commission jugerait-elle juste ?',d:'Peinture d\'un mur, fournitures et main-d\'œuvre. Le premier devis implique environ 43 €/m².',type:'r',u:'€/m²',lo:25,hi:45},
  {id:'abat',t:'Quelle part la commission retirerait-elle du montant ?',d:'Usure de deux ans d\'occupation, dégât des eaux au plafond après votre départ, devis non détaillé : tout ce qui réduit ce qui vous est imputable.',type:'r',u:'%',lo:0,hi:30},
  {id:'suit',t:'L\'agence suivra-t-elle l\'avis de la commission ?',d:'L\'avis n\'oblige pas. Si elle ne le suit pas, la retenue reste à 1 000 € et vous vous arrêtez.',type:'p',yes:'oui',c:90},
- {id:'cout',t:'Combien vaut, pour vous, ne pas mener cette bataille ?',d:'Des mois de courriers, de relances et de rendez-vous avec un nouveau-né. Ce n\'est pas un frais (la commission est gratuite, sans avocat) : c\'est la somme que vous paieriez pour que tout cela n\'existe pas. Elle compte au même titre que la retenue.',type:'r',u:'€',lo:150,hi:800,log:1}
+ {id:'cout',t:'Combien valent, pour vous, les démarches évitées ?',d:'Des mois de courriers, de relances et de rendez-vous avec un nouveau-né. Ce n\'est pas un frais (la commission est gratuite, sans avocat) : c\'est la somme que vous paieriez pour que tout cela n\'existe pas. Elle compte au même titre que la retenue.',type:'r',u:'€',lo:150,hi:800,log:1}
 ];
 const S={};
 
@@ -157,7 +157,7 @@ function sim(v,fix={}){
 }
 const quant=(arr,x)=>{const t=[...arr].sort((a,b)=>a-b);return t[Math.floor(x*(t.length-1))]};
 
-const NAMES={sal:'Surface d\'un mur du salon',ch:'Surface d\'un mur de chambre',mur2:'Second mur de chambre',prix:'Prix au m²',abat:'Abattement',suit:'L\'agence suit l\'avis',cout:'Coût de la bataille'};
+const NAMES={sal:'Surface d\'un mur du salon',ch:'Surface d\'un mur de chambre',mur2:'Second mur de chambre',prix:'Prix au m²',abat:'Abattement',suit:'L\'agence suit l\'avis',cout:'Valeur des démarches'};
 
 function draw(){
  const v=read(), r=sim(v);
@@ -175,8 +175,8 @@ function draw(){
  const stop=Math.floor(r.stop/10)*10, nowOk=r.q10>=CAP;
  $('out-price').textContent=eur(stop);
  $('out-rule').innerHTML=nowOk
-  ? `<strong>Acceptez les 1 000 € maintenant et ne commencez pas.</strong> Même en comptant au plus bas, se battre coûterait plus cher que la retenue actuelle dans 9 scénarios sur 10.`
-  : `<strong>Si l'agence propose ${eur(stop)} ou moins, on accepte et on arrête.</strong> À ce prix, accepter coûte moins que se battre dans 9 scénarios sur 10.`;
+  ? `<strong>Acceptez les 1 000 € maintenant et ne commencez pas.</strong> Dans 9 scénarios sur 10, ce que la commission ferait gagner sur la retenue est plus petit que ce que vous coûteraient les démarches.`
+  : `<strong>Si l'agence propose ${eur(stop)} ou moins, on accepte et on arrête.</strong> Dans 9 scénarios sur 10, la commission ne ferait pas baisser la retenue sous ce montant d'assez pour payer les mois de démarches.`;
  const pWin=r.F.filter(x=>x<CAP).length/N;
  $('out-why').textContent=`Aller en commission ne coûte aucun frais. En moyenne, la retenue finale tomberait à ${eur(r.mean-r.cout)} au lieu de 1 000 €, mais au prix de mois de démarches que vous estimez à ${eur(r.cout)} de temps et de tranquillité. Retenue et démarches additionnées, la commission ne bat les 1 000 € acceptés tout de suite que dans ${Math.round(pWin*100)} scénarios sur 100.`;
  // Bande
@@ -184,7 +184,7 @@ function draw(){
  $('strip').innerHTML=`<span class="box" style="left:${pc(r.q10)};width:calc(${pc(r.q90)} - ${pc(r.q10)})"></span>`+
   [[0,'0 €'],[CAP,'1 000 €']].map(([x,l])=>`<i style="left:${pc(x)}"></i><b style="left:${pc(x)}">${l}</b>`).join('')+
   `<i style="left:${pc(r.q50)};background:var(--blue)"></i><i class="t" style="left:${pc(r.stop)}"></i>`;
- $('strip-note').textContent=`Bande bleue : 8 scénarios sur 10 entre ${eur(r.q10)} et ${eur(r.q90)}. Médiane : ${eur(r.q50)}.`;
+ $('strip-note').textContent=`Bande bleue : 8 scénarios sur 10 entre ${eur(r.q10)} et ${eur(r.q90)}, retenue et démarches additionnées. Au-delà de 1 000 €, c'est la valeur des démarches qui dépasse : la retenue, elle, reste sous 1 000 €.`;
  // Tornade sur le prix d'arrêt
  const rows=Object.keys(NAMES).map(k=>{
   const xs=r.raw.map(s=>s[k]);
