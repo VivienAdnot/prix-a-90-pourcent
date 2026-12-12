@@ -4,61 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prix à 90 %</title>
-<meta name="description" content="Six questions pour trouver, dans un litige de fin de bail sur la peinture, le prix à partir duquel accepter et arrêter les démarches.">
+<meta name="description" content="Quelques questions simples pour savoir à partir de quel montant accepter l'offre de l'agence et tourner la page, dans un litige de fin de bail sur la peinture.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5a606b,#9aa1ad);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb2f0);--rule:light-dark(#d9dce2,#2a2f38);--panel:light-dark(#f4f5f7,#161a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1000px;margin:0 auto}
-h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:600;margin:0 0 14px}
-h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;font-weight:600;margin:0 0 10px}
-h3{font-size:20px;margin:0 0 6px;font-weight:600}
-p{margin:0 0 12px;max-width:68ch}
-small,.mute{color:var(--mute);font-size:15px}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
-.price{font-size:clamp(56px,13vw,112px);line-height:1;font-weight:600;color:var(--red);margin:6px 0 10px;font-variant-numeric:tabular-nums}
-.rule{border-left:4px solid var(--red);padding:10px 0 10px 16px;font-size:19px;margin:14px 0}
-.strip{position:relative;height:56px;margin:26px 0 8px;border-top:1px solid var(--rule)}
-.strip i{position:absolute;top:-7px;width:2px;height:14px;background:var(--ink)}
-.strip b{position:absolute;top:12px;font-weight:400;font-size:14px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
-.strip .box{position:absolute;top:-5px;height:10px;background:var(--blue);opacity:.35}
-.strip .t{background:var(--red);width:4px;height:22px;top:-11px}
-.q{border-top:1px solid var(--rule);padding:26px 0;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:start}
-@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr)}.q svg{display:none}}
-.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:600;margin:0 0 12px}
+h2{font-size:clamp(24px,3.4vw,30px);line-height:1.1;font-weight:600;margin:0 0 10px}
+h3{font-size:19px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 12px;max-width:66ch}
+.mute{color:var(--mute);font-size:15px}
+.price{font-size:clamp(60px,14vw,116px);line-height:1;font-weight:600;color:var(--red);margin:10px 0 8px;font-variant-numeric:tabular-nums}
+.rule{border-left:4px solid var(--red);padding:8px 0 8px 16px;font-size:19px;margin:14px 0}
+.step{font-size:15px;color:var(--blue);font-weight:600;margin:0 0 2px}
+.q{border-top:1px solid var(--rule);padding:22px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:10px 0}
 label{font-size:15px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
-input[type=number]{font:inherit;font-size:17px;width:7.5em;min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink)}
-input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-input[type=range]{width:min(320px,100%);min-height:44px;accent-color:var(--blue)}
+input[type=number]{font:inherit;font-size:17px;width:7em;min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink)}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input[type=range]{width:min(300px,100%);min-height:44px;accent-color:var(--blue)}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
-.seg button{font:inherit;font-size:16px;min-height:44px;min-width:64px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
-.bet{background:var(--panel);padding:12px 14px;border-radius:6px;font-size:16px;margin-top:10px}
-.bet p{margin:0 0 6px}.bet p:last-child{margin:0}
-.wf div{grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em}
-.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
-.bars span.b{display:block;position:relative;height:14px}
-.bars span.b em{position:absolute;top:0;height:14px;background:var(--blue)}
+.eq{font-size:15px;color:var(--ink);background:var(--panel);padding:8px 12px;border-radius:6px;display:inline-block}
+.bars div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) 5.5em}.bars span.b{grid-column:1/-1;order:3}}
+.bars span.b{display:block;position:relative;height:16px}
+.bars span.b em{position:absolute;top:0;height:16px;background:var(--blue)}
 .bars span.n{text-align:right;font-variant-numeric:tabular-nums}
-.how{background:var(--panel)}
-footer{font-size:14px;color:var(--mute)}
+.tot{font-weight:600}
+details{background:var(--panel);border-radius:8px;padding:4px 16px;margin-top:18px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+details p{font-size:16px}
 </style>
 </head>
 <body>
 <header class="band">
- <div class="wrap hero">
-  <div>
-   <h1>Le prix à partir duquel on accepte et on arrête</h1>
-   <p class="mute">Litige de fin de bail sur la peinture des murs. L'agence propose de retenir 1 000 € sur le dépôt de garantie : c'est la cible à battre.</p>
-   <div class="price" id="out-price">…</div>
-   <div class="rule" id="out-rule">Calcul en cours.</div>
-   <p id="out-why"></p>
-  </div>
-  <svg id="hero-wheel" viewBox="-110 -110 220 220" role="img" aria-label="Roue gagnante 9 fois sur 10"></svg>
+ <div class="wrap">
+  <h1>Jusqu'où descendre sous les 1 000 € ?</h1>
+  <p class="mute">Litige de fin de bail sur la peinture des murs. L'agence propose de garder 1 000 € sur le dépôt de garantie.</p>
+  <div class="price" id="out-price">…</div>
+  <div class="rule" id="out-rule">Calcul en cours.</div>
+  <p id="out-why"></p>
  </div>
 </header>
 
@@ -66,43 +58,33 @@ footer{font-size:14px;color:var(--mute)}
  <div class="wrap">
   <h2>Ce qu'il y a en face des 1 000 €</h2>
   <p id="wf-intro"></p>
-  <div class="bars wf" id="wf"></div>
-  <p class="mute">Moyennes sur 10 000 scénarios. Les leviers se retirent du montant des murs ; la retenue ne remonte jamais au-dessus de 1 000 €.</p>
- </div>
-</section>
-
-<section class="band" style="padding-top:0">
- <div class="wrap">
-  <h2>Ce que coûterait la commission, en 10 000 scénarios</h2>
-  <p>Retenue finale plus la valeur que vous donnez à des mois de courriers et de rendez-vous. Aucun frais : la commission est gratuite, et il n'y a pas d'avocat. La barre rouge est le prix d'arrêt ; le trait du milieu est le scénario médian.</p>
-  <div class="strip" id="strip"></div>
-  <p class="mute" id="strip-note"></p>
+  <div class="bars" id="wf"></div>
+  <p class="mute">Ces montants bougent dès que vous changez une réponse plus bas.</p>
  </div>
 </section>
 
 <section class="band" style="padding-top:0">
  <div class="wrap" id="questions">
-  <h2>Six questions</h2>
-  <p>Chaque réponse est une fourchette dont vous êtes sûrs à 90 %, ou un oui/non avec votre degré de certitude. Les valeurs de départ sont des estimations à remplacer par les vôtres. Rien n'est enregistré : fermer la page efface tout.</p>
+  <h2>Vos réponses</h2>
+  <p>Pour chaque chiffre, donnez un minimum et un maximum : une fourchette assez large pour que la vraie valeur tombe dedans presque à coup sûr, 9 fois sur 10. Les valeurs déjà remplies sont des estimations de départ ; remplacez-les par les vôtres. Rien n'est enregistré.</p>
  </div>
 </section>
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>Ce qui fait bouger le prix</h2>
-  <p>Chaque réponse poussée seule à son extrême bas puis haut, les autres restant incertaines. La plus longue barre est la seule qui vaille la peine d'être vérifiée avant de décider.</p>
+  <h2>Ce qui compte le plus</h2>
+  <p>De combien le montant à accepter change si chaque réponse est au plus bas ou au plus haut de sa fourchette.</p>
   <div class="bars" id="bars"></div>
   <p id="voi"></p>
- </div>
-</section>
 
-<section class="band how">
- <div class="wrap">
-  <h2>Comment le prix est calculé</h2>
-  <p>Surface abîmée = 2 murs du salon + 1 mur de chambre + le second mur de chambre s'il est abîmé. Montant défendable = surface × prix au m² × (1 − usure − dépôt tardif − geste financier). Si l'agence suit l'avis de la commission, la retenue devient ce montant, plafonné à 1 000 € ; sinon elle reste à 1 000 €, et l'on s'arrête là. Coût du chemin commission = retenue finale + la valeur en euros que vous donnez au temps et à la charge des démarches. Aucun frais n'y entre : la commission est gratuite et il n'y a pas d'avocat.</p>
-  <p>En argent, la retenue ne dépasse jamais 1 000 € : aller en commission ne peut que la faire baisser. Mais les démarches ont un prix en temps et en tranquillité, que la question 6 convertit en euros. On compare donc deux chemins : accepter une offre (son montant, rien d'autre) ou aller en commission (la retenue finale plus la valeur des démarches).</p><p><strong>Prix à 90 %</strong> = le montant tel que, dans 9 scénarios sur 10, aller en commission ferait moins bien que de l'accepter, démarches comprises. Plafonné à 1 000 €, la somme déjà retenue. Si l'agence propose ce prix ou moins, accepter est le bon choix 9 fois sur 10 : on accepte et on n'y revient pas.</p>
-  <p>Repères du dossier : le premier devis faisait environ 35 m² pour 1 500 €, soit environ 43 €/m² ; le second devis, 1 000 € « juste les murs abîmés », n'est pas détaillé et vient sans photos. À 43 €/m², 1 000 € correspondent à environ 23 m². Une tentative amiable est obligatoire avant tout tribunal sous 5 000 € (art. 750-1 du code de procédure civile) ; la commission de conciliation est gratuite et son avis n'oblige personne. Les 1 000 € sont un plafond de fait, pas de droit.</p>
-  <p class="mute">Méthode : fourchettes calibrées à 90 % et simulation, d'après D. Hubbard, <em>How to Measure Anything</em>, chap. 5 à 7. Tirages à graine fixe : mêmes réponses, même prix.</p>
+  <details>
+   <summary>Le détail du calcul</summary>
+   <p>Surface abîmée = 2 murs du salon + 1 mur de chambre + le second mur de chambre s'il est abîmé. Montant des murs = surface × prix au m². Montant défendable = montant des murs × (1 − les trois réductions). Si l'agence suit l'avis de la commission, la retenue devient ce montant, sans dépasser 1 000 € ; sinon elle reste à 1 000 € et l'on s'arrête là.</p>
+   <p>En argent, la retenue ne dépasse jamais 1 000 €. Les démarches, elles, ont un prix en temps et en tranquillité, converti en euros par votre dernière réponse. On compare donc : accepter une offre (son montant) ou aller en commission (la retenue finale plus la valeur des démarches).</p>
+   <p>Le calcul rejoue 10 000 fois la situation, en prenant à chaque fois des valeurs plausibles dans vos fourchettes (courbe en cloche centrée sur le milieu, 90 % de chances dans la fourchette ; pour les démarches, une courbe asymétrique qui ne descend jamais sous zéro). Le montant affiché en rouge est le 10ᵉ centile du coût du chemin « commission » : dans 9 cas sur 10, ce chemin coûte plus que lui. D'après D. Hubbard, <em>How to Measure Anything</em>, chap. 5 à 7. Les nombres aléatoires sont fixés : mêmes réponses, même résultat.</p>
+   <p>Pour régler une fourchette, la méthode de Hubbard : préférez-vous gagner 100 € si la vraie valeur tombe dans votre fourchette, ou gagner 100 € avec 9 chances sur 10 ? Si vous préférez les 9 chances sur 10, la fourchette est trop étroite. Pour un oui/non, même chose avec votre pourcentage de certitude.</p>
+   <p>Repères du dossier : le premier devis faisait environ 35 m² pour 1 500 €, soit environ 43 €/m² ; le second, 1 000 € « juste les murs abîmés », n'est pas détaillé et vient sans photos. Une tentative amiable est obligatoire avant tout tribunal sous 5 000 € (art. 750-1 du code de procédure civile). La commission de conciliation est gratuite et son avis n'oblige personne. Les 1 000 € sont un plafond de fait, pas de droit.</p>
+  </details>
  </div>
 </section>
 
@@ -116,105 +98,94 @@ const logn=(lo,hi)=>{const m=(Math.log(lo)+Math.log(hi))/2,s=(Math.log(hi)-Math.
 const binaire=p=>g=>g()<p?1:0;
 const eur=x=>Math.round(x).toLocaleString('fr-FR')+' €';
 
-// Les six questions. type r = fourchette à 90 %, type p = oui/non avec certitude.
+// type r = fourchette, type p = oui/non avec certitude. Étapes : murs, réductions, vous.
 const Q=[
- {id:'surf',t:'Quelle surface abîmée par mur ?',d:'Murs mesurés sur le plan ou au mètre, en m² nets (sans portes ni fenêtres). Deux murs du salon et un mur de chambre sont abîmés ; le second mur de chambre est la question suivante.',type:'rs',
-  parts:[{id:'sal',l:'Un mur du salon',u:'m²',lo:6,hi:9},{id:'ch',l:'Un mur de chambre',u:'m²',lo:5,hi:7}]},
- {id:'mur2',t:'Le second mur de la chambre est-il abîmé ?',d:'Regardez les photos de l\'état des lieux de sortie.',type:'p',yes:'oui',c:50},
- {id:'prix',t:'Quel prix au m² une commission jugerait-elle juste ?',d:'Peinture d\'un mur, fournitures et main-d\'œuvre. Le premier devis implique environ 43 €/m².',type:'r',u:'€/m²',lo:25,hi:45},
- {id:'abat',t:'Combien pouvez-vous gratter sur le montant des murs ?',d:'Trois leviers, chacun en pourcentage du montant des murs, tels que la commission ou l\'agence les accepterait. Valeurs de départ : des suppositions, à remplacer.',type:'rs',
-  parts:[{id:'usure',l:'Usure de deux ans, dégât des eaux, devis non détaillé',u:'%',lo:0,hi:20},{id:'tardif',l:'Dépôt rendu tard, travaux jamais annoncés',u:'%',lo:0,hi:15},{id:'solva',l:'Geste pour votre situation financière',u:'%',lo:0,hi:15}]},
- {id:'suit',t:'L\'agence suivra-t-elle l\'avis de la commission ?',d:'L\'avis n\'oblige pas. Si elle ne le suit pas, la retenue reste à 1 000 € et vous vous arrêtez.',type:'p',yes:'oui',c:90},
- {id:'cout',t:'Combien valent, pour vous, les démarches évitées ?',d:'Des mois de courriers, de relances et de rendez-vous avec un nouveau-né. Ce n\'est pas un frais (la commission est gratuite, sans avocat) : c\'est la somme que vous paieriez pour que tout cela n\'existe pas. Elle compte au même titre que la retenue.',type:'r',u:'€',lo:150,hi:800,log:1}
+ {id:'sal',st:'1. Les murs',t:'Surface d\'un mur abîmé du salon',d:'Deux murs du salon sont abîmés. Surface nette d\'un mur, sans portes ni fenêtres.',type:'r',u:'m²',lo:6,hi:9},
+ {id:'ch',t:'Surface d\'un mur abîmé de la chambre',d:'Surface nette, sans portes ni fenêtres.',type:'r',u:'m²',lo:5,hi:7},
+ {id:'mur2',t:'Le second mur de la chambre est-il abîmé ?',d:'D\'après les photos de l\'état des lieux de sortie.',type:'p',yes:1,c:50},
+ {id:'prix',t:'Prix juste pour repeindre un m² de mur',d:'Fournitures et main-d\'œuvre, tel qu\'une commission le retiendrait. Le premier devis implique environ 43 €/m².',type:'r',u:'€/m²',lo:25,hi:45},
+ {id:'usure',st:'2. Ce qu\'on peut retirer',t:'Usure, dégât des eaux, devis non détaillé',d:'Deux ans d\'occupation, le dégât des eaux au plafond après votre départ, un devis sans détail ni photos : quelle part du montant des murs ne vous est pas imputable ?',type:'r',u:'%',lo:0,hi:20,pct:1},
+ {id:'tardif',t:'Dépôt rendu tard, travaux jamais annoncés',d:'Quelle part l\'agence lâcherait-elle sur cet argument, pour clore le dossier ?',type:'r',u:'%',lo:0,hi:15,pct:1},
+ {id:'solva',t:'Un geste pour votre situation financière',d:'Quelle part l\'agence lâcherait-elle par bonne volonté ?',type:'r',u:'%',lo:0,hi:15,pct:1},
+ {id:'suit',st:'3. La commission et vous',t:'L\'agence suivra-t-elle l\'avis de la commission ?',d:'L\'avis n\'oblige pas. Si elle ne le suit pas, la retenue reste à 1 000 € et vous vous arrêtez là.',type:'p',yes:1,c:90},
+ {id:'cout',t:'Combien valent, pour vous, les démarches évitées ?',d:'Des mois de courriers, de relances et de rendez-vous avec un nouveau-né. Ce n\'est pas un frais (la commission est gratuite, sans avocat) : c\'est la somme que vous paieriez pour que tout cela n\'existe pas.',type:'r',u:'€',lo:150,hi:800}
 ];
-const S={};
+const NAMES={sal:'Surface d\'un mur du salon',ch:'Surface d\'un mur de chambre',mur2:'Second mur de chambre',prix:'Prix au m²',usure:'Usure, dégât des eaux',tardif:'Dépôt rendu tard',solva:'Geste financier',suit:'L\'agence suit l\'avis',cout:'Valeur des démarches'};
+const SURE=c=>c<=55?'aucune idée':c<=70?'plutôt':c<=90?'assez sûr':c<100?'presque certain':'certain';
 
-const wheel=(p,big)=>{const a=2*Math.PI*p,x=100*Math.sin(a),y=-100*Math.cos(a),lg=p>.5?1:0;
- return `<circle r="100" fill="var(--rule)"/>${p>=.999?'<circle r="100" fill="var(--blue)"/>':`<path d="M0 0 L0 -100 A100 100 0 ${lg} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" fill="var(--blue)"/>`}<path d="M0 -112 L-8 -126 L8 -126 Z" fill="var(--red)" transform="translate(0 4)"/><circle r="${big?30:24}" fill="var(--bg)"/><text text-anchor="middle" dy="${big?9:7}" font-size="${big?26:20}" fill="var(--ink)" font-family="Literata,Georgia,serif">${Math.round(p*100)} %</text>`};
-
-const field=(k,o)=>`<label>${o.l?o.l+' — ':''}de<input type="number" id="${k}-lo" value="${o.lo}" inputmode="decimal"></label><label>à (${o.u})<input type="number" id="${k}-hi" value="${o.hi}" inputmode="decimal"></label>`;
-const betR=k=>`<div class="bet" id="${k}-bet"></div>`;
-const html=Q.map(q=>{
- let body='';
- if(q.type==='rs') body=q.parts.map(o=>`<div class="row">${field(o.id,o)}</div>`).join('')+betR(q.id);
- if(q.type==='r') body=`<div class="row">${field(q.id,q)}</div>`+betR(q.id);
- if(q.type==='p') body=`<div class="row"><span class="seg" role="group" aria-label="Votre réponse"><button type="button" id="${q.id}-oui" aria-pressed="${q.yes==='oui'}">Oui</button><button type="button" id="${q.id}-non" aria-pressed="${q.yes!=='oui'}">Non</button></span><label>Sûrs à <output id="${q.id}-cv">${q.c} %</output><input type="range" id="${q.id}-c" min="50" max="100" step="5" value="${q.c}"></label></div>`+betR(q.id);
- return `<div class="q"><div><h3>${q.t}</h3><p class="mute">${q.d}</p>${body}</div><svg id="${q.id}-w" viewBox="-110 -130 220 240" aria-hidden="true"></svg></div>`}).join('');
-document.getElementById('questions').insertAdjacentHTML('beforeend',html);
+document.getElementById('questions').insertAdjacentHTML('beforeend',Q.map(q=>{
+ const head=(q.st?`<p class="step" style="margin-top:22px">${q.st}</p>`:'')+`<div class="q"><h3>${q.t}</h3><p class="mute">${q.d}</p>`;
+ if(q.type==='r') return head+`<div class="row"><label>Au moins<input type="number" id="${q.id}-lo" value="${q.lo}" inputmode="decimal"></label><label>Au plus (${q.u})<input type="number" id="${q.id}-hi" value="${q.hi}" inputmode="decimal"></label>${q.pct?`<span class="eq" id="${q.id}-eq"></span>`:''}</div></div>`;
+ return head+`<div class="row"><span class="seg" role="group" aria-label="${q.t}"><button type="button" id="${q.id}-oui" aria-pressed="${!!q.yes}">Plutôt oui</button><button type="button" id="${q.id}-non" aria-pressed="${!q.yes}">Plutôt non</button></span><label>Certitude : <output id="${q.id}-cv"></output><input type="range" id="${q.id}-c" min="50" max="100" step="5" value="${q.c}"></label></div></div>`;
+}).join(''));
 const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value);
 
 function read(){
- const r=(k)=>{let lo=num(k+'-lo'),hi=num(k+'-hi');if(!(lo>=0))lo=0;if(!(hi>=0))hi=0;return lo<=hi?[lo,hi]:[hi,lo]};
- const p=q=>{const c=num(q.id+'-c')/100;return $(q.id+'-oui').getAttribute('aria-pressed')==='true'?c:1-c};
- return {sal:r('sal'),ch:r('ch'),mur2:p(Q[1]),prix:r('prix'),usure:r('usure'),tardif:r('tardif'),solva:r('solva'),suit:p(Q[4]),cout:r('cout')};
+ const v={};
+ for(const q of Q){
+  if(q.type==='r'){let lo=num(q.id+'-lo'),hi=num(q.id+'-hi');if(!(lo>=0))lo=0;if(!(hi>=0))hi=0;v[q.id]=lo<=hi?[lo,hi]:[hi,lo]}
+  else{const c=num(q.id+'-c')/100;v[q.id]=$(q.id+'-oui').getAttribute('aria-pressed')==='true'?c:1-c}
+ }
+ return v;
 }
 
-// Tirages : une variable peut être fixée (pour la tornade). Mêmes nombres aléatoires partout.
+// 10 000 situations plausibles ; une réponse peut être fixée (pour « ce qui compte le plus »).
 function sim(v,fix={}){
- const g=gen(7), F=new Float64Array(N);let sc=0;const A={surf:0,base:0,usure:0,tardif:0,solva:0,juste:0,ret:0};
+ const g=gen(7), F=new Float64Array(N), A={surf:0,base:0,usure:0,tardif:0,solva:0,juste:0,ret:0,cout:0};
  const c0=Math.max(1,v.cout[0]),c1=Math.max(c0+1,v.cout[1]);
  const d={sal:normale(...v.sal),ch:normale(...v.ch),mur2:binaire(v.mur2),prix:normale(...v.prix),usure:normale(...v.usure),tardif:normale(...v.tardif),solva:normale(...v.solva),suit:binaire(v.suit),cout:logn(c0,c1)};
  const raw=[];
  for(let i=0;i<N;i++){
   const s={};for(const k in d){const x=d[k](g);s[k]=k in fix?fix[k]:x}
-  const surf=2*Math.max(0,s.sal)+Math.max(0,s.ch)*(1+s.mur2);
-  const base=surf*Math.max(0,s.prix), l=['usure','tardif','solva'].map(k=>Math.max(0,s[k])/100), tot=l.reduce((a,b)=>a+b,0), f=tot>1?1/tot:1;
-  const juste=base*Math.max(0,1-tot);
-  const ret=s.suit?Math.min(juste,CAP):CAP;
-  A.surf+=surf;A.base+=base;A.usure+=base*l[0]*f;A.tardif+=base*l[1]*f;A.solva+=base*l[2]*f;A.juste+=juste;A.ret+=ret;
-  F[i]=ret+s.cout; sc+=s.cout; raw.push(s);
+  const surf=2*Math.max(0,s.sal)+Math.max(0,s.ch)*(1+s.mur2), base=surf*Math.max(0,s.prix);
+  const l=['usure','tardif','solva'].map(k=>Math.max(0,s[k])/100), tot=l.reduce((a,b)=>a+b,0), f=tot>1?1/tot:1;
+  const juste=base*Math.max(0,1-tot), ret=s.suit?Math.min(juste,CAP):CAP;
+  A.surf+=surf;A.base+=base;A.usure+=base*l[0]*f;A.tardif+=base*l[1]*f;A.solva+=base*l[2]*f;A.juste+=juste;A.ret+=ret;A.cout+=s.cout;
+  F[i]=ret+s.cout; raw.push(s);
  }
- const t=[...F].sort((a,b)=>a-b), q=x=>t[Math.min(N-1,Math.floor(x*N))];
- return {q10:q(.1),q50:q(.5),q90:q(.9),mean:t.reduce((a,b)=>a+b,0)/N,cout:sc/N,A:Object.fromEntries(Object.entries(A).map(([k,x])=>[k,x/N])),stop:Math.min(CAP,q(.1)),raw,F};
+ for(const k in A)A[k]/=N;
+ const t=[...F].sort((a,b)=>a-b), q10=t[Math.floor(.1*N)];
+ return {q10,stop:Math.min(CAP,q10),A,raw,F};
 }
 const quant=(arr,x)=>{const t=[...arr].sort((a,b)=>a-b);return t[Math.floor(x*(t.length-1))]};
-
-const NAMES={sal:'Surface d\'un mur du salon',ch:'Surface d\'un mur de chambre',mur2:'Second mur de chambre',prix:'Prix au m²',usure:'Usure, dégât des eaux',tardif:'Dépôt tardif',solva:'Geste financier',suit:'L\'agence suit l\'avis',cout:'Valeur des démarches'};
+const bar=(l,x,len,top,col,sign,cls)=>`<div class="${cls||''}"><span>${l}</span><span class="b"><em style="left:${(x/top*100).toFixed(1)}%;width:${Math.max(.4,len/top*100).toFixed(1)}%;background:${col}"></em></span><span class="n">${sign||''}${eur(len)}</span></div>`;
 
 function draw(){
- const v=read(), r=sim(v);
- // Paris équivalents
- const betR=(k,lo,hi,u)=>`<p><strong>Pari A</strong> : vous gagnez 100 € si la vraie valeur tombe entre ${lo} et ${hi} ${u}.</p><p><strong>Pari B</strong> : vous tournez la roue, qui fait gagner 100 € 9 fois sur 10.</p><p class="mute">Vous préférez la roue ? Votre fourchette est trop étroite : élargissez-la. Vous préférez A ? Resserrez-la. Quand les deux vous sont égaux, c'est votre 90 %.</p>`;
- const betS=`<p>Pour chaque fourchette : <strong>Pari A</strong>, vous gagnez 100 € si la vraie valeur tombe dedans ; <strong>Pari B</strong>, la roue, gagnante 9 fois sur 10.</p><p class="mute">Vous préférez la roue ? Élargissez cette fourchette. Vous préférez A ? Resserrez-la.</p>`;
+ const v=read(), r=sim(v), a=r.A;
  for(const q of Q){
-  if(q.type==='r'){const[lo,hi]=v[q.id];$(q.id+'-bet').innerHTML=betR(q.id,lo,hi,q.u);$(q.id+'-w').innerHTML=wheel(.9)}
-  if(q.type==='rs'){$(q.id+'-bet').innerHTML=betS;$(q.id+'-w').innerHTML=wheel(.9)}
-  if(q.type==='p'){const c=num(q.id+'-c'),yes=$(q.id+'-oui').getAttribute('aria-pressed')==='true';
-   $(q.id+'-cv').textContent=c+' %';$(q.id+'-w').innerHTML=wheel(c/100);
-   $(q.id+'-bet').innerHTML=`<p><strong>Pari A</strong> : vous gagnez 100 € si la réponse est bien « ${yes?'oui':'non'} ».</p><p><strong>Pari B</strong> : vous tournez une roue qui fait gagner ${c} fois sur 100.</p><p class="mute">Vous préférez la roue ? Baissez votre certitude. Vous préférez A ? Montez-la. Quand les deux vous sont égaux, le curseur est juste.</p>`}
+  if(q.type==='p'){const c=num(q.id+'-c');$(q.id+'-cv').textContent=`${c} % (${SURE(c)})`}
+  if(q.pct){const[lo,hi]=v[q.id];$(q.id+'-eq').textContent=`soit ${eur(a.base*lo/100)} à ${eur(a.base*hi/100)} en moins`}
  }
  // Résultat
  const stop=Math.floor(r.stop/10)*10, nowOk=r.q10>=CAP;
  $('out-price').textContent=eur(stop);
  $('out-rule').innerHTML=nowOk
-  ? `<strong>Acceptez les 1 000 € maintenant et ne commencez pas.</strong> Dans 9 scénarios sur 10, ce que la commission ferait gagner sur la retenue est plus petit que ce que vous coûteraient les démarches.`
-  : `<strong>Si l'agence propose ${eur(stop)} ou moins, on accepte et on arrête.</strong> Accepter ce montant fait mieux que la commission dans 9 scénarios sur 10, une fois le temps des démarches compté.`;
+  ? `<strong>Acceptez les 1 000 € maintenant.</strong> Ce que la commission ferait gagner ne vaut pas les mois de démarches, dans 9 cas sur 10.`
+  : `<strong>Si l'agence propose ${eur(stop)} ou moins, acceptez et tournez la page.</strong> Dans 9 cas sur 10, la commission ne ferait pas mieux, une fois le temps des démarches compté.`;
  const pWin=r.F.filter(x=>x<CAP).length/N;
- $('out-why').textContent=`Aller en commission ne coûte aucun frais. En moyenne, la retenue finale tomberait à ${eur(r.mean-r.cout)} au lieu de 1 000 €, mais au prix de mois de démarches que vous estimez à ${eur(r.cout)} de temps et de tranquillité. Retenue et démarches additionnées, la commission ne bat les 1 000 € acceptés tout de suite que dans ${Math.round(pWin*100)} scénarios sur 100.`;
+ $('out-why').textContent=`Aller en commission ne coûte rien en frais. En moyenne, la retenue tomberait à ${eur(a.ret)} au lieu de 1 000 €, soit ${eur(CAP-a.ret)} de gagnés, pour des démarches que vous estimez à ${eur(a.cout)}. Tout compris, la commission vaut mieux qu'accepter les 1 000 € dans ${Math.round(pWin*10)} cas sur 10.`;
  // En face des 1 000 €
- const a=r.A, pm=a.base/a.surf, top=Math.max(CAP,a.base), w=x=>(Math.max(0,x)/top*100).toFixed(1);
- $('wf-intro').textContent=`En moyenne ${a.surf.toFixed(1).replace('.',',')} m² de murs abîmés (2 au salon, 1 ou 2 dans la chambre) à ${Math.round(pm)} €/m². À ce prix au m², les 1 000 € demandés correspondent à ${(CAP/pm).toFixed(0)} m².`;
- const wf=[['L\'agence demande',0,CAP,1],['Les murs : surface × prix au m²',0,a.base,1],['Usure, dégât des eaux, devis',a.base-a.usure,a.usure,0],['Dépôt tardif, travaux non annoncés',a.base-a.usure-a.tardif,a.tardif,0],['Geste financier',a.juste,a.solva,0],['= Montant défendable',0,a.juste,1],['Retenue attendue après commission',0,a.ret,2]];
- $('wf').innerHTML=wf.map(([l,x,len,k])=>`<div><span>${l}</span><span class="b"><em style="left:${w(x)}%;width:${w(len)}%;background:${k===2?'var(--red)':k?'var(--ink)':'var(--blue)'}"></em></span><span class="n">${k?'':'− '}${eur(len)}</span></div>`).join('');
- // Bande
- const max=Math.max(1500,r.q90*1.1), pc=x=>Math.min(100,x/max*100).toFixed(2)+'%';
- $('strip').innerHTML=`<span class="box" style="left:${pc(r.q10)};width:calc(${pc(r.q90)} - ${pc(r.q10)})"></span>`+
-  [[0,'0 €'],[CAP,'1 000 €']].map(([x,l])=>`<i style="left:${pc(x)}"></i><b style="left:${pc(x)}">${l}</b>`).join('')+
-  `<i style="left:${pc(r.q50)};background:var(--blue)"></i><i class="t" style="left:${pc(r.stop)}"></i>`;
- $('strip-note').textContent=`Bande bleue : 8 scénarios sur 10 entre ${eur(r.q10)} et ${eur(r.q90)}, retenue et démarches additionnées. Au-delà de 1 000 €, c'est la valeur des démarches qui dépasse : la retenue, elle, reste sous 1 000 €.`;
- // Tornade sur le prix d'arrêt
+ const pm=a.base/a.surf, top=Math.max(CAP,a.base)*1.02;
+ $('wf-intro').textContent=`Environ ${a.surf.toFixed(0)} m² de murs abîmés (2 au salon, 1 ou 2 dans la chambre), à environ ${Math.round(pm)} €/m². À ce prix, 1 000 € paieraient ${(CAP/pm).toFixed(0)} m².`;
+ $('wf').innerHTML=
+  bar('L\'agence demande',0,CAP,top,'var(--mute)')+
+  bar('Ce que valent les murs',0,a.base,top,'var(--ink)')+
+  bar('Usure, dégât des eaux, devis',a.base-a.usure,a.usure,top,'var(--blue)','− ')+
+  bar('Dépôt rendu tard',a.base-a.usure-a.tardif,a.tardif,top,'var(--blue)','− ')+
+  bar('Geste financier',a.juste,a.solva,top,'var(--blue)','− ')+
+  bar('Montant défendable',0,a.juste,top,'var(--red)','','tot');
+ // Ce qui compte le plus
  const rows=Object.keys(NAMES).map(k=>{
   const xs=r.raw.map(s=>s[k]);
   const [lo,hi]=(k==='mur2'||k==='suit')?[0,1]:[quant(xs,.05),quant(xs,.95)];
-  const a=sim(v,{[k]:lo}).stop,b=sim(v,{[k]:hi}).stop;
-  return {k,a:Math.min(a,b),b:Math.max(a,b)}}).sort((x,y)=>(y.b-y.a)-(x.b-x.a));
- $('bars').innerHTML=rows.map(o=>`<div><span>${NAMES[o.k]}</span><span class="b"><em style="left:${o.a/CAP*100}%;width:${Math.max(.5,(o.b-o.a)/CAP*100)}%"></em></span><span class="n">${eur(o.b-o.a)}</span></div>`).join('');
+  const x=sim(v,{[k]:lo}).stop,y=sim(v,{[k]:hi}).stop;
+  return {k,a:Math.min(x,y),b:Math.max(x,y)}}).sort((x,y)=>(y.b-y.a)-(x.b-x.a));
+ $('bars').innerHTML=rows.map(o=>bar(NAMES[o.k],o.a,o.b-o.a,CAP,'var(--blue)')).join('');
  const best=rows[0];
- $('voi').innerHTML=best.b-best.a<20?'Aucune réponse ne fait bouger le prix de plus de 20 € : rien ne vaut d\'être vérifié de plus.'
-  :`À vérifier en premier, si c'est faisable vite : <strong>${NAMES[best.k].toLowerCase()}</strong>. Le prix d'arrêt va de ${eur(best.a)} à ${eur(best.b)} selon sa vraie valeur.`;
+ $('voi').innerHTML=best.b-best.a<20?'Aucune réponse ne change le résultat de plus de 20 € : inutile de chercher davantage.'
+  :`Si vous ne devez préciser qu'une chose : <strong>${NAMES[best.k].toLowerCase()}</strong>. Selon sa vraie valeur, le montant à accepter va de ${eur(best.a)} à ${eur(best.b)}.`;
 }
 
-$('hero-wheel').innerHTML=wheel(.9,1);
 document.addEventListener('input',e=>{if(e.target.matches('input'))draw()});
 document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;
  for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);draw()});
