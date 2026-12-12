@@ -21,7 +21,7 @@ p{margin:0 0 12px;max-width:66ch}
 .mute{color:var(--mute);font-size:15px}
 .price{font-size:clamp(60px,14vw,116px);line-height:1;font-weight:600;color:var(--red);margin:10px 0 8px;font-variant-numeric:tabular-nums}
 .ladder{margin:18px 0 6px}
-.ladder div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule)}
+.ladder div{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule)}
 .ladder b{font-size:clamp(30px,6vw,44px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums;grid-row:span 2}
 .ladder h3{margin:0}.ladder p{margin:0;font-size:15px;color:var(--mute)}
 .ladder .key b,.ladder .key h3{color:var(--red)}
@@ -64,7 +64,7 @@ input[type=range]{width:min(300px,100%);min-height:44px;accent-color:var(--blue)
 @media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) 5.5em}.bars span.b{grid-column:1/-1;order:3}}
 .bars span.b{display:block;position:relative;height:16px}
 .bars span.b em{position:absolute;top:0;height:16px;background:var(--blue)}
-.bars span.n{text-align:right;font-variant-numeric:tabular-nums}
+.bars span.n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .tot{font-weight:600}
 details{background:var(--panel);border-radius:8px;padding:4px 16px;margin-top:18px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
@@ -74,7 +74,7 @@ body{overflow:hidden}
 .app{height:100%;display:flex;flex-direction:column}
 .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px max(4vw,12px);padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--rule);background:var(--bg)}
 .bar .k small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
-.bar .k b{font-size:clamp(20px,5.5vw,30px);font-variant-numeric:tabular-nums;line-height:1.15}
+.bar .k b{white-space:nowrap;font-size:clamp(20px,5.5vw,30px);font-variant-numeric:tabular-nums;line-height:1.15}
 .bar .k:first-child b{color:var(--red)}
 .deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .deck::-webkit-scrollbar{display:none}
@@ -88,7 +88,7 @@ body{overflow:hidden}
 .nav button:disabled{opacity:.3;cursor:default}
 #where{text-align:center;font-size:15px;line-height:1.2}#where small{display:block;color:var(--mute);font-size:13px}
 .ladder div{padding:9px 0}
-.ladder b{font-size:clamp(26px,7vw,40px)}
+.ladder b{font-size:clamp(26px,7vw,40px);white-space:nowrap}
 #walls .q{padding:10px 0}
 #walls .row{margin:6px 0;gap:8px 10px}
 #walls label{font-size:13px}
@@ -108,7 +108,7 @@ body{overflow:hidden}
 
 <main class="deck" id="deck">
  <section class="slide" data-t="Le résultat">
-  <h1>Jusqu'où descendre sous les 1 000 € ?</h1>
+  <h1>Jusqu'où descendre sous les 1&nbsp;000&nbsp;€&nbsp;?</h1>
   <p class="mute">Le propriétaire est parti d'un devis de 1 500 €, puis l'agence a baissé à 1 000 € à garder sur le dépôt de garantie. C'est ce montant qu'il faut battre. Faites défiler vers la droite pour répondre aux questions ; les chiffres se mettent à jour.</p>
   <div class="ladder" id="ladder"></div>
   <div class="rule" id="out-rule"></div>
