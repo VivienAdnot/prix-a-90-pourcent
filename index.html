@@ -176,7 +176,7 @@ function draw(){
  $('out-price').textContent=eur(stop);
  $('out-rule').innerHTML=nowOk
   ? `<strong>Acceptez les 1 000 € maintenant et ne commencez pas.</strong> Dans 9 scénarios sur 10, ce que la commission ferait gagner sur la retenue est plus petit que ce que vous coûteraient les démarches.`
-  : `<strong>Si l'agence propose ${eur(stop)} ou moins, on accepte et on arrête.</strong> Dans 9 scénarios sur 10, la commission ne ferait pas baisser la retenue sous ce montant d'assez pour payer les mois de démarches.`;
+  : `<strong>Si l'agence propose ${eur(stop)} ou moins, on accepte et on arrête.</strong> Accepter ce montant fait mieux que la commission dans 9 scénarios sur 10, une fois le temps des démarches compté.`;
  const pWin=r.F.filter(x=>x<CAP).length/N;
  $('out-why').textContent=`Aller en commission ne coûte aucun frais. En moyenne, la retenue finale tomberait à ${eur(r.mean-r.cout)} au lieu de 1 000 €, mais au prix de mois de démarches que vous estimez à ${eur(r.cout)} de temps et de tranquillité. Retenue et démarches additionnées, la commission ne bat les 1 000 € acceptés tout de suite que dans ${Math.round(pWin*100)} scénarios sur 100.`;
  // Bande
