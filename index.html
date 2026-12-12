@@ -25,6 +25,9 @@ p{margin:0 0 12px;max-width:66ch}
 .ladder b{font-size:clamp(30px,6vw,44px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums;grid-row:span 2}
 .ladder h3{margin:0}.ladder p{margin:0;font-size:15px;color:var(--mute)}
 .ladder .key b,.ladder .key h3{color:var(--red)}
+.odds div{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:12px;padding:10px 0;border-top:1px solid var(--rule);font-size:18px}
+.odds span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.odds .sure{color:var(--red)}
 .rule{border-left:4px solid var(--red);padding:8px 0 8px 16px;font-size:19px;margin:14px 0}
 .step{font-size:15px;color:var(--blue);font-weight:600;margin:0 0 2px}
 .q{border-top:1px solid var(--rule);padding:22px 0}
@@ -58,6 +61,8 @@ details p{font-size:16px}
   <h1>Jusqu'où descendre sous les 1 000 € ?</h1>
   <p class="mute">Litige de fin de bail sur la peinture des murs. Le propriétaire est parti d'un devis de 1 500 €, puis l'agence a baissé à 1 000 € à garder sur le dépôt de garantie. C'est ce montant qu'il faut battre.</p>
   <div class="ladder" id="ladder"></div>
+  <h2 style="margin-top:26px">Si vous allez en commission plutôt que d'accepter les 1 000 €</h2>
+  <div class="odds" id="odds"></div>
   <div class="rule" id="out-rule">Calcul en cours.</div>
   <p id="out-why"></p>
  </div>
@@ -195,6 +200,12 @@ function draw(){
   ['',eur(a.juste),'Le prix juste','Ce que coûte la remise en peinture, moins vos arguments, selon vos réponses.'],
   ['',eur(CAP),'Ce que demande l\'agence','Le montant à battre. Il ne peut que baisser.']];
  $('ladder').innerHTML=lad.map(([c,n,t,d])=>`<div class="${c}"><b>${n}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
+ const rts=r.raw.map((x,i)=>r.F[i]-x.cout).sort((x,y)=>x-y), gain=q=>Math.max(0,Math.round((CAP-rts[Math.floor(q*N)])/10)*10);
+ const p0=rts.filter(x=>x>=CAP-5).length/N, ch=k=>k===1?'1 chance sur 10':`${k} chances sur 10`;
+ const odd=[[1,gain(.1)],[3,gain(.3)],[5,gain(.5)]].filter(([k,g])=>g>0).map(([k,g])=>`<div><span>${ch(k)} d'économiser au moins</span><span>${eur(g)}</span></div>`);
+ if(p0>=.05)odd.push(`<div><span>${ch(Math.max(1,Math.round(p0*10)))} de ne rien économiser : la retenue reste à 1 000 €</span><span>0 €</span></div>`);
+ odd.push(`<div class="sure"><span>À coup sûr : des mois de courriers et de rendez-vous, qui valent pour vous environ</span><span>${eur(a.cout)}</span></div>`);
+ $('odds').innerHTML=odd.join('');
  const pBelow=r.raw.filter((x,i)=>r.F[i]-x.cout<stop).length/N, need=Math.max(0,Math.round((stop-a.cout)/10)*10);
  $('out-rule').innerHTML=nowOk
   ? `<strong>Pourquoi accepter les 1 000 € tout de suite ?</strong> La commission ferait baisser la retenue dans ${Math.round(pBelow*10)} cas sur 10, mais presque jamais d'assez pour valoir les mois de courriers et de rendez-vous, qui valent pour vous environ ${eur(a.cout)}.`
