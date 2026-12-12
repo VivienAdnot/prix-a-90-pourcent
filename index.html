@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5a606b,#9aa1ad);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb2f0);--rule:light-dark(#d9dce2,#2a2f38);--panel:light-dark(#f4f5f7,#161a21)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5a606b,#9aa1ad);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb2f0);--rule:light-dark(#d9dce2,#2a2f38);--panel:light-dark(#f4f5f7,#161a21);--green:light-dark(#1b7a3a,#5fd38a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;overflow-x:clip}
@@ -232,7 +232,7 @@ function draw(){
  for(const l of LEV)$(l.id+'-eq').textContent=`soit ${eur(a.base*l.lo/100)} à ${eur(a.base*l.hi/100)} en moins`;
  // Résultat
  const stop=Math.floor(r.stop/10)*10, nowOk=r.q10>=CAP;
- const lad=[
+ const lad0=0, lad=[
   ['',eur(r.best),'Le mieux qu\'on puisse espérer','En allant en commission, la retenue ne descend à ce niveau qu\'une fois sur 10. Inutile de viser plus bas.'],
   ['key',eur(stop),'Accepter sans hésiter','Toute offre à ce montant ou en dessous : on dit oui et on tourne la page.'],
   ['',eur(a.juste),'Le prix juste','Ce que coûte la remise en peinture, moins vos arguments, selon vos réponses.'],
@@ -243,11 +243,11 @@ function draw(){
  const odd=[[1,gain(.1)],[3,gain(.3)],[5,gain(.5)]].filter(([k,g])=>g>0).map(([k,g])=>`<div><span>${ch(k)} d'économiser au moins</span><span>${eur(g)}</span></div>`);
  if(p0>=.05)odd.push(`<div><span>${ch(Math.max(1,Math.round(p0*10)))} de ne rien économiser : la retenue reste à 1 000 €</span><span>0 €</span></div>`);
  const hrs=STEPS.reduce((t,e)=>t+e.h*(e.w==='2'?2:1),0), g=CAP-a.ret;
- odd.push(`<div class="tot"><span>En moyenne, vous économisez</span><span>${eur(g)}</span></div>`);
+ odd.push(`<div class="tot"><span>En moyenne, vous économisez</span><span style="color:var(--green)">${eur(g)}</span></div>`);
  odd.push(`<div class="sure"><span>En échange de : ${hrs} heures de démarches à vous deux, deux recommandés au moins, 3 à 6 mois de dossier ouvert. Rien à payer : la commission est gratuite.</span><span>${hrs} h</span></div>`);
  odd.push(`<div class="tot"><span>Soit, pour chaque heure de démarches</span><span>${hrs?eur(g/hrs):'—'}</span></div>`);
  odd.push(`<div><span>Votre seuil (question plus bas) : vous ne vous lanceriez pas pour moins de</span><span>${eur(a.cout)}</span></div>`);
- odd.push(`<div class="tot"><span>${g>=a.cout?'La commission vaut la peine, en moyenne':'La commission ne vaut pas la peine, en moyenne'}</span><span style="color:${g>=a.cout?'var(--blue)':'var(--red)'}">${g>=a.cout?'oui':'non'}</span></div>`);
+ odd.push(`<div class="tot"><span>${g>=a.cout?'La commission vaut la peine, en moyenne':'La commission ne vaut pas la peine, en moyenne'}</span><span style="color:${g>=a.cout?'var(--green)':'var(--red)'}">${g>=a.cout?'oui':'non'}</span></div>`);
  $('odds').innerHTML=odd.join('');
  const pBelow=r.raw.filter((x,i)=>r.F[i]-x.cout<stop).length/N, need=Math.max(0,Math.round((stop-a.cout)/10)*10);
  $('out-rule').innerHTML=nowOk
