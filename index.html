@@ -35,6 +35,15 @@ p{margin:0 0 12px;max-width:66ch}
 .tally{display:flex;flex-wrap:wrap;gap:12px 32px;padding:14px 0;border-top:2px solid var(--ink);font-size:18px}
 .tally b{font-size:clamp(26px,5vw,36px);color:var(--red);display:block;line-height:1.1}
 .save{background:var(--panel);border-radius:8px;padding:10px 16px;margin:12px 0}.save p{margin:0}
+.grp{background:none;border-top:1px solid var(--rule);border-radius:0;padding:0;margin:0}
+.grp:last-of-type{border-bottom:1px solid var(--rule)}
+.grp>summary{list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:14px 0;min-height:56px;font-size:20px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary span::before{content:'+';display:inline-block;width:1.2em;color:var(--blue)}
+.grp[open]>summary span::before{content:'−'}
+.grp>summary small{font-size:15px;font-weight:400;color:var(--mute);align-self:center}
+.grp[open]{padding-bottom:18px}
+.next,.go{font:inherit;font-size:17px;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:var(--blue);color:#fff;cursor:pointer;margin-top:12px}
 .rule{border-left:4px solid var(--red);padding:8px 0 8px 16px;font-size:19px;margin:14px 0}
 .step{font-size:15px;color:var(--blue);font-weight:600;margin:0 0 2px}
 .q{border-top:1px solid var(--rule);padding:22px 0}
@@ -63,7 +72,7 @@ details p{font-size:16px}
 </style>
 </head>
 <body>
-<header class="band">
+<header class="band" id="top">
  <div class="wrap">
   <h1>Jusqu'où descendre sous les 1 000 € ?</h1>
   <p class="mute">Litige de fin de bail sur la peinture des murs. Le propriétaire est parti d'un devis de 1 500 €, puis l'agence a baissé à 1 000 € à garder sur le dépôt de garantie. C'est ce montant qu'il faut battre.</p>
@@ -77,42 +86,36 @@ details p{font-size:16px}
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>Ce que veut dire « aller en commission »</h2>
-  <p>Les étapes, une par une, et qui s'en charge. Les durées sont des ordres de grandeur : corrigez-les. Les prénoms restent sur cet appareil et ne partent jamais dans un lien.</p>
-  <div class="row"><label>Vous êtes<input type="text" id="pA" value="Personne A"></label><label>et<input type="text" id="pB" value="Personne B"></label></div>
-  <div id="steps"></div>
-  <div class="tally" id="tally"></div>
-  <p class="mute">Pendant tout ce temps, le dossier reste ouvert : les courriers à surveiller, les délais à tenir, le sujet qui revient à la maison.</p>
- </div>
-</section>
-
-<section class="band" style="padding-top:0">
- <div class="wrap">
-  <h2>Ce qu'il y a en face des 1 000 €</h2>
-  <p id="wf-intro"></p>
-  <div class="bars" id="wf"></div>
-  <p class="mute">Ces montants bougent dès que vous changez une réponse plus bas.</p>
-  <p>Dans la tête de l'agence, elle a déjà fait un geste d'un tiers : vos arguments de négociation risquent d'être reçus comme « déjà payés ». La commission, elle, ne part pas des 1 500 € : elle regarde ce que coûte la remise en peinture.</p>
- </div>
-</section>
-
-<section class="band" style="padding-top:0">
- <div class="wrap" id="questions">
   <h2>Vos réponses</h2>
-  <p>Pour chaque chiffre, donnez un minimum et un maximum : une fourchette assez large pour que la vraie valeur tombe dedans presque à coup sûr, 9 fois sur 10. Les valeurs déjà remplies sont des estimations de départ ; remplacez-les par les vôtres.</p>
-  <div class="save"><p class="mute" id="save-msg">Vos réponses sont gardées sur cet appareil, dans ce navigateur. Rien n'est envoyé nulle part.</p><div class="row"><button type="button" class="add" id="save-link">Copier un lien avec mes réponses</button><button type="button" class="del" id="save-reset">Revenir aux valeurs de départ</button></div></div>
- </div>
-</section>
+  <p>Quatre étapes, à ouvrir dans l'ordre. Les chiffres en haut se mettent à jour à chaque réponse. Les valeurs déjà remplies sont des estimations de départ.</p>
+  <div class="row"><button type="button" class="go" id="guide">Commencer pas à pas</button></div>
 
-<section class="band" style="padding-top:0">
- <div class="wrap">
-  <h2>Ce qui compte le plus</h2>
-  <p>De combien le montant à accepter change si chaque réponse est au plus bas ou au plus haut de sa fourchette.</p>
-  <div class="bars" id="bars"></div>
-  <p id="voi"></p>
+  <details class="grp" id="g1"><summary><span>1. Les murs</span><small id="g1s"></small></summary><div id="g1b"></div><button type="button" class="next" data-n="g2">Suivant : vos arguments</button></details>
+  <details class="grp" id="g2"><summary><span>2. Vos arguments pour faire baisser</span><small id="g2s"></small></summary><div id="g2b"></div><button type="button" class="next" data-n="g3">Suivant : ce que demande la commission</button></details>
+  <details class="grp" id="g3"><summary><span>3. Ce que demande la commission</span><small id="g3s"></small></summary>
+   <p>Les étapes, une par une, et qui s'en charge. Les durées sont des ordres de grandeur : corrigez-les.</p>
+   <div class="row"><label>Vous êtes<input type="text" id="pA" value="Personne A"></label><label>et<input type="text" id="pB" value="Personne B"></label></div>
+   <div id="steps"></div>
+   <div class="tally" id="tally"></div>
+   <p class="mute">Pendant tout ce temps, le dossier reste ouvert : les courriers à surveiller, les délais à tenir, le sujet qui revient à la maison.</p>
+   <div id="g3b"></div><button type="button" class="next" data-n="g4">Suivant : votre seuil</button></details>
+  <details class="grp" id="g4"><summary><span>4. Votre seuil</span><small id="g4s"></small></summary><div id="g4b"></div><button type="button" class="next" data-n="top">Voir le résultat</button></details>
 
-  <details>
-   <summary>Le détail du calcul</summary>
+  <div class="save"><p class="mute" id="save-msg">Vos réponses sont gardées sur cet appareil.</p><div class="row"><button type="button" class="add" id="save-link">Copier un lien avec mes réponses</button><button type="button" class="del" id="save-reset">Revenir aux valeurs de départ</button></div></div>
+
+  <h2 style="margin-top:34px">Pour aller plus loin</h2>
+  <details class="grp" id="g5"><summary><span>Ce qu'il y a en face des 1 000 €</span><small id="g5s"></small></summary>
+   <p id="wf-intro"></p>
+   <div class="bars" id="wf"></div>
+   <p>Dans la tête de l'agence, elle a déjà fait un geste d'un tiers : vos arguments de négociation risquent d'être reçus comme « déjà payés ». La commission, elle, ne part pas des 1 500 € : elle regarde ce que coûte la remise en peinture.</p>
+  </details>
+  <details class="grp" id="g6"><summary><span>Ce qui compte le plus</span><small id="g6s"></small></summary>
+   <p>De combien le montant à accepter change si chaque réponse est au plus bas ou au plus haut de sa fourchette.</p>
+   <div class="bars" id="bars"></div>
+   <p id="voi"></p>
+  </details>
+  <details class="grp">
+   <summary><span>Le détail du calcul</span><small>Pour qui veut vérifier</small></summary>
    <p>Surface à repeindre = la somme des murs abîmés (un mur « peut-être » compte une fois sur deux) ; ou, si les pièces doivent être repeintes en entier, tous les murs de chaque pièce qui a au moins un mur abîmé. Montant des murs = surface × prix au m² choisi au curseur. Montant défendable = montant des murs × (1 − la somme de vos arguments, en %). Si l'agence suit l'avis de la commission, la retenue devient ce montant, sans dépasser 1 000 € ; sinon elle reste à 1 000 € et l'on s'arrête là.</p>
    <p>En argent, la retenue ne dépasse jamais 1 000 €, et la commission ne coûte rien. Mais elle demande des heures de démarches et des mois de dossier ouvert. Votre seuil (la dernière question) dit combien il faudrait gagner pour que ça vaille la peine. On compare donc : accepter une offre, ou aller en commission et gagner assez pour dépasser votre seuil.</p>
    <p>Le calcul rejoue 10 000 fois la situation, en prenant à chaque fois des valeurs plausibles dans vos fourchettes (courbe en cloche centrée sur le milieu, 90 % de chances dans la fourchette ; pour les démarches, une courbe asymétrique qui ne descend jamais sous zéro). Le montant affiché en rouge est le 10ᵉ centile du coût du chemin « commission » : dans 9 cas sur 10, ce chemin coûte plus que lui. D'après D. Hubbard, <em>How to Measure Anything</em>, chap. 5 à 7. Les nombres aléatoires sont fixés : mêmes réponses, même résultat.</p>
@@ -135,10 +138,10 @@ const eur=x=>Math.round(x).toLocaleString('fr-FR')+' €';
 
 // type r = fourchette, type p = oui/non avec certitude, type s = curseur. Étapes : murs, arguments, vous.
 const Q=[
- {id:'piece',st:'1. Les murs',walls:1,t:'Faudra-t-il repeindre les pièces abîmées en entier ?',d:'Débattable : un mur repeint seul peut jurer avec les autres, mais tous les murs ne sont pas abîmés. Si oui, on compte tous les murs de chaque pièce qui a au moins un mur abîmé, intacts compris.',type:'p',yes:0,c:70},
- {id:'prix',t:'Prix pour repeindre un m² de mur',d:'Le premier devis implique environ 43 €/m². Trois devis d\'artisans peuvent le faire baisser : réglez le curseur sur le prix que vous pensez obtenir.',type:'s',u:'€/m²',min:15,max:60,v:43},
- {id:'suit',st:'3. La commission et vous',t:'L\'agence suivra-t-elle l\'avis de la commission ?',d:'L\'avis n\'oblige pas. Si elle ne le suit pas, la retenue reste à 1 000 € et vous vous arrêtez là.',type:'p',yes:1,c:90},
- {id:'cout',t:'Pour combien d\'euros économisés feriez-vous tout ça ?',d:'Relisez les étapes plus haut : les heures, les recommandés, les mois. En dessous de quelle somme gagnée diriez-vous « ça ne vaut pas le coup, on accepte et on oublie » ? Rien ne sort de votre poche : c\'est votre seuil. Chacun peut répondre de son côté, les réponses ne seront pas les mêmes.',type:'r',u:'€',lo:150,hi:800}
+ {id:'piece',g:'g1b',t:'Faudra-t-il repeindre les pièces abîmées en entier ?',d:'Débattable : un mur repeint seul peut jurer avec les autres, mais tous les murs ne sont pas abîmés. Si oui, on compte tous les murs de chaque pièce qui a au moins un mur abîmé, intacts compris.',type:'p',yes:0,c:70},
+ {id:'prix',g:'g1b',t:'Prix pour repeindre un m² de mur',d:'Le premier devis implique environ 43 €/m². Trois devis d\'artisans peuvent le faire baisser : réglez le curseur sur le prix que vous pensez obtenir.',type:'s',u:'€/m²',min:15,max:60,v:43},
+ {id:'suit',g:'g3b',t:'L\'agence suivra-t-elle l\'avis de la commission ?',d:'L\'avis n\'oblige pas. Si elle ne le suit pas, la retenue reste à 1 000 € et vous vous arrêtez là.',type:'p',yes:1,c:90},
+ {id:'cout',g:'g4b',t:'Pour combien d\'euros économisés feriez-vous tout ça ?',d:'Relisez les étapes plus haut : les heures, les recommandés, les mois. En dessous de quelle somme gagnée diriez-vous « ça ne vaut pas le coup, on accepte et on oublie » ? Rien ne sort de votre poche : c\'est votre seuil. Chacun peut répondre de son côté, les réponses ne seront pas les mêmes.',type:'r',u:'€',lo:150,hi:800}
 ];
 const NAMES={piece:'Pièces entières ou non',suit:'L\'agence suit l\'avis',cout:'Votre seuil pour se lancer'};
 // Les murs, un par un. État : probabilité qu'il soit abîmé. Surfaces = estimations à remplacer.
@@ -161,13 +164,17 @@ const STEPS=[
 const SURE=c=>c<=55?'aucune idée':c<=70?'plutôt':c<=90?'assez sûr':c<100?'presque certain':'certain';
 
 const wallBlock=`<p>Neuf à l'entrée, peinture arrachée par le scotch à la sortie. On repeint au moins des murs entiers : retoucher un bout de mur n'est pas une réparation sérieuse.</p><p class="mute">Un mur par ligne, intacts compris (ils comptent si la pièce entière est à repeindre). Surface nette, portes et fenêtres déduites, en fourchette. Les valeurs déjà remplies sont des estimations.</p><div id="walls"></div><button type="button" id="wall-add" class="add">+ Ajouter un mur</button><p class="eq" id="walls-eq"></p>`;
-const levBlock=`<p class="step" style="margin-top:22px">2. Vos arguments pour faire baisser</p><p class="mute">Chaque argument retire une part du montant des murs, en %. Mettez le poids que vous voulez : 0 à 0 si vous n'y croyez pas. Vous pouvez en ajouter, en retirer, les renommer.</p><div id="levers"></div><button type="button" id="lev-add" class="add">+ Ajouter un argument</button>`;
-document.getElementById('questions').insertAdjacentHTML('beforeend',Q.map(q=>{
- const head=(q.st?`<p class="step" style="margin-top:22px">${q.st}</p>`:'')+(q.walls?wallBlock:'')+`<div class="q"><h3>${q.t}</h3><p class="mute">${q.d}</p>`;
- if(q.type==='r') return head+`<div class="row"><label>Au moins<input type="number" id="${q.id}-lo" value="${q.lo}" inputmode="decimal"></label><label>Au plus (${q.u})<input type="number" id="${q.id}-hi" value="${q.hi}" inputmode="decimal"></label></div></div>`;
- if(q.type==='s') return head+`<div class="row"><label>Prix : <output id="${q.id}-sv"></output><input type="range" id="${q.id}" min="${q.min}" max="${q.max}" step="1" value="${q.v}"></label><span class="eq" id="${q.id}-eq"></span></div></div>`;
- return head+`<div class="row"><span class="seg" role="group" aria-label="${q.t}"><button type="button" id="${q.id}-oui" aria-pressed="${!!q.yes}">Plutôt oui</button><button type="button" id="${q.id}-non" aria-pressed="${!q.yes}">Plutôt non</button></span><label>Certitude : <output id="${q.id}-cv"></output><input type="range" id="${q.id}-c" min="50" max="100" step="5" value="${q.c}"></label></div></div>`;
-}).join('').replace('<p class="step" style="margin-top:22px">3.',levBlock+'<p class="step" style="margin-top:22px">3.'));
+const levBlock=`<p class="mute">Chaque argument retire une part du montant des murs, en %. Mettez le poids que vous voulez : 0 à 0 si vous n'y croyez pas. Vous pouvez en ajouter, en retirer, les renommer.</p><div id="levers"></div><button type="button" id="lev-add" class="add">+ Ajouter un argument</button>`;
+document.getElementById('g1b').insertAdjacentHTML('beforeend',wallBlock);
+document.getElementById('g2b').insertAdjacentHTML('beforeend',levBlock);
+for(const q of Q){
+ const head=`<div class="q"><h3>${q.t}</h3><p class="mute">${q.d}</p>`;
+ let h;
+ if(q.type==='r') h=head+`<div class="row"><label>Au moins<input type="number" id="${q.id}-lo" value="${q.lo}" inputmode="decimal"></label><label>Au plus (${q.u})<input type="number" id="${q.id}-hi" value="${q.hi}" inputmode="decimal"></label></div></div>`;
+ else if(q.type==='s') h=head+`<div class="row"><label>Prix : <output id="${q.id}-sv"></output><input type="range" id="${q.id}" min="${q.min}" max="${q.max}" step="1" value="${q.v}"></label><span class="eq" id="${q.id}-eq"></span></div></div>`;
+ else h=head+`<div class="row"><span class="seg" role="group" aria-label="${q.t}"><button type="button" id="${q.id}-oui" aria-pressed="${!!q.yes}">Plutôt oui</button><button type="button" id="${q.id}-non" aria-pressed="${!q.yes}">Plutôt non</button></span><label>Certitude : <output id="${q.id}-cv"></output><input type="range" id="${q.id}-c" min="50" max="100" step="5" value="${q.c}"></label></div></div>`;
+ document.getElementById(q.g).insertAdjacentHTML('beforeend',h);
+}
 const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value);
 
 function renderSteps(){
@@ -279,6 +286,13 @@ function draw(){
   return {k,a:Math.min(x,y),b:Math.max(x,y)}}).sort((x,y)=>(y.b-y.a)-(x.b-x.a));
  $('bars').innerHTML=rows.slice(0,8).map(o=>bar(NM[o.k],o.a,o.b-o.a,CAP,'var(--blue)')).join('');
  const best=rows[0];
+ const nd=WAL.filter(w=>w.p>=50).length, cv=num('cout-lo')||0, cw=num('cout-hi')||0;
+ $('g1s').textContent=`${nd} murs abîmés · environ ${Math.round(a.surf)} m² · ${v.prix} €/m²`;
+ $('g2s').textContent=`${LEV.length} argument${LEV.length>1?'s':''} · environ ${eur(a.base-a.juste)} en moins`;
+ $('g3s').textContent=`${STEPS.reduce((t,e)=>t+e.h*(e.w==='2'?2:1),0)} h de démarches · 3 à 6 mois`;
+ $('g4s').textContent=`se lancer à partir de ${Math.min(cv,cw)} à ${Math.max(cv,cw)} € gagnés`;
+ $('g5s').textContent=`peinture ${eur(a.base)} → défendable ${eur(a.juste)}`;
+ $('g6s').textContent=best.b-best.a<20?'rien ne pèse vraiment':`d'abord : ${NM[best.k].replace(/&#\d+;/g,"'").toLowerCase()}`;
  $('voi').innerHTML=best.b-best.a<20?'Aucune réponse ne change le résultat de plus de 20 € : inutile de chercher davantage.'
   :`Si vous ne devez préciser qu'une chose : <strong>${NM[best.k].toLowerCase()}</strong>. Selon sa vraie valeur, le montant à accepter va de ${eur(best.a)} à ${eur(best.b)}.`;
 }
@@ -318,6 +332,10 @@ $('save-link').addEventListener('click',async()=>{
  const url=location.origin+location.pathname+'#r='+enc(snap(false));
  try{await navigator.clipboard.writeText(url);$('save-msg').textContent='Lien copié. Il contient vos murs, vos arguments et vos réponses, sans les prénoms. Collez-le dans un message à l\'autre.'}
  catch(e){$('save-msg').textContent='Copie impossible ici : sélectionnez le lien ci-dessous.';$('save-msg').insertAdjacentHTML('afterend',`<p style="overflow-wrap:anywhere;font-size:13px">${esc(url)}</p>`)}});
+const G=['g1','g2','g3','g4'];
+$('guide').addEventListener('click',()=>{for(const g of G)$(g).open=g==='g1';$('g1').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('click',e=>{const b=e.target.closest('.next');if(!b)return;b.closest('details').open=false;
+ const t=b.dataset.n;if(t==='top'){$('top').scrollIntoView({behavior:'smooth'});return}$(t).open=true;$(t).scrollIntoView({behavior:'smooth'})});
 $('save-reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.hash='';location.reload()});
 document.addEventListener('input',e=>{if(!e.target.matches('input'))return;
  if(e.target.id==='pA'||e.target.id==='pB'){const w=STEPS.map(x=>$(x.id+'-w').value),h=STEPS.map(x=>$(x.id+'-h').value);renderSteps();STEPS.forEach((x,i)=>{$(x.id+'-w').value=w[i];$(x.id+'-h').value=h[i]});tally();return}
