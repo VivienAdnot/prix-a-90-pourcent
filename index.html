@@ -80,16 +80,24 @@ body{overflow:hidden}
 .deck::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:18px max(4vw,16px) 28px}
 .slide>*{max-width:760px;margin-left:auto;margin-right:auto}
-.slide h1{font-size:clamp(28px,7vw,44px)}
+.slide h1{font-size:clamp(26px,6.5vw,40px)}
 .slide h2{font-size:clamp(22px,5.5vw,30px);margin-top:4px}
 .sub{color:var(--blue);font-size:15px;margin:-4px auto 10px}
 .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px max(4vw,12px);padding-bottom:max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--bg)}
-.nav button{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:0;border-radius:6px;background:var(--blue);color:#fff;cursor:pointer}
+.nav button{font:inherit;font-size:28px;line-height:1;min-height:48px;min-width:64px;padding:0 14px;border:0;border-radius:6px;background:var(--blue);color:#fff;cursor:pointer}
 .nav button:disabled{opacity:.3;cursor:default}
 #where{text-align:center;font-size:15px;line-height:1.2}#where small{display:block;color:var(--mute);font-size:13px}
 .ladder div{padding:9px 0}
 .ladder b{font-size:clamp(26px,7vw,40px);white-space:nowrap}
-#walls .q{padding:10px 0}
+.ladder div{grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.ladder div b{grid-row:auto}
+.ladder div p{grid-column:1/-1}
+#walls .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:'r n x' 'p lo hi';gap:6px;padding:8px 0;border-top:1px solid var(--rule)}
+#walls .w>*{min-height:44px;font-size:16px;padding:4px 8px;width:100%}
+#walls .w [id$=-r]{grid-area:r}#walls .w [id$=-n]{grid-area:n}#walls .w select{grid-area:p}#walls .w [id$=-lo]{grid-area:lo}#walls .w [id$=-hi]{grid-area:hi}#walls .w .x{grid-area:x;padding:0;font-size:22px;width:44px;justify-self:end}
+#walls .w{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:'r n x' 'p lo hi'}
+#walls .wh{display:none}
+@media(min-width:640px){#walls .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 9em 5em 5em 44px;grid-template-areas:'r n p lo hi x'}#walls .wh{display:grid;grid-template-columns:minmax(0,1fr) 9em 5em 5em 44px;gap:6px;font-size:13px;color:var(--mute)}#walls .wh span:first-child{grid-column:span 1}}
 #walls .row{margin:6px 0;gap:8px 10px}
 #walls label{font-size:13px}
 #walls input[type=number]{width:5.2em}
@@ -102,14 +110,14 @@ body{overflow:hidden}
 <div class="app">
 <header class="bar" id="top">
  <div class="k"><small>Accepter dès</small><b id="k-stop">…</b></div>
- <div class="k"><small>Le mieux espérable</small><b id="k-best">…</b></div>
+ <div class="k"><small>Au mieux</small><b id="k-best">…</b></div>
  <div class="k"><small>Prix juste</small><b id="k-fair">…</b></div>
 </header>
 
 <main class="deck" id="deck">
  <section class="slide" data-t="Le résultat">
   <h1>Jusqu'où descendre sous les 1&nbsp;000&nbsp;€&nbsp;?</h1>
-  <p class="mute">Le propriétaire est parti d'un devis de 1 500 €, puis l'agence a baissé à 1 000 € à garder sur le dépôt de garantie. C'est ce montant qu'il faut battre. Faites défiler vers la droite pour répondre aux questions ; les chiffres se mettent à jour.</p>
+  <p class="mute">L'agence garde 1 000 € sur le dépôt (le devis de départ était de 1 500 €). Glissez vers la droite pour répondre ; les chiffres du haut suivent.</p>
   <div class="ladder" id="ladder"></div>
   <div class="rule" id="out-rule"></div>
   <p id="out-why"></p>
@@ -163,9 +171,9 @@ body{overflow:hidden}
 </main>
 
 <nav class="nav">
- <button type="button" id="prev" aria-label="Écran précédent">‹ Précédent</button>
+ <button type="button" id="prev" aria-label="Écran précédent">‹</button>
  <span id="where"></span>
- <button type="button" id="next" aria-label="Écran suivant">Suivant ›</button>
+ <button type="button" id="next" aria-label="Écran suivant">›</button>
 </nav>
 </div>
 
@@ -189,7 +197,7 @@ const Q=[
 ];
 const NAMES={piece:'Pièces entières ou non',suit:'L\'agence suit l\'avis',cout:'Votre seuil pour se lancer'};
 // Les murs, un par un. État : probabilité qu'il soit abîmé. Surfaces = estimations à remplacer.
-const ETATS=[[100,'Abîmé'],[75,'Probablement abîmé'],[50,'Peut-être'],[25,'Probablement pas'],[0,'Intact']];
+const ETATS=[[100,'Abîmé'],[75,'Sans doute'],[50,'Peut-être'],[25,'Peu probable'],[0,'Intact']];
 let WAL=[['Salon','Mur 1',100,6,9],['Salon','Mur 2',100,6,9],['Salon','Mur 3',0,4,6],['Salon','Mur 4',0,4,6],['Chambre','Mur 1',100,5,7],['Chambre','Mur 2',50,5,7],['Chambre','Mur 3',0,3,5],['Chambre','Mur 4',0,3,5]].map(([r,n,p,lo,hi],i)=>({id:'W'+i,r,n,p,lo,hi})),WID=8;
 // Vos arguments : la liste se modifie dans la page. Valeurs de départ = suppositions, à régler.
 let LEV=[{n:'Usure de deux ans, dégât des eaux, devis non détaillé',lo:0,hi:20},{n:'Dépôt rendu tard, travaux jamais annoncés',lo:0,hi:15},{n:'Situation financière : réduction ou paiement étalé',lo:0,hi:15}],LID=0;
@@ -207,7 +215,7 @@ const STEPS=[
 ].map(([t,d,h,w],i)=>({id:'E'+i,t,d,h,w}));
 const SURE=c=>c<=55?'aucune idée':c<=70?'plutôt':c<=90?'assez sûr':c<100?'presque certain':'certain';
 
-const wallBlock=`<p>Neuf à l'entrée, peinture arrachée par le scotch à la sortie. On repeint au moins des murs entiers : retoucher un bout de mur n'est pas une réparation sérieuse.</p><p class="mute">Un mur par ligne, intacts compris (ils comptent si la pièce entière est à repeindre). Surface nette, portes et fenêtres déduites, en fourchette. Les valeurs déjà remplies sont des estimations.</p><div id="walls"></div><button type="button" id="wall-add" class="add">+ Ajouter un mur</button><p class="eq" id="walls-eq"></p>`;
+const wallBlock=`<p class="mute">Neuf à l'entrée, scotch arraché à la sortie : on repeint au moins des murs entiers. Un mur par ligne, intacts compris. Pour chaque mur : pièce, nom, état, puis surface nette minimum et maximum en m². Valeurs de départ estimées.</p><div id="walls"></div><button type="button" id="wall-add" class="add">+ Ajouter un mur</button><p class="eq" id="walls-eq"></p>`;
 const levBlock=`<p class="mute">Chaque argument retire une part du montant des murs, en %. Mettez le poids que vous voulez : 0 à 0 si vous n'y croyez pas. Vous pouvez en ajouter, en retirer, les renommer.</p><div id="levers"></div><button type="button" id="lev-add" class="add">+ Ajouter un argument</button>`;
 document.getElementById('g1b').insertAdjacentHTML('beforeend',wallBlock);
 document.getElementById('g2b').insertAdjacentHTML('beforeend',levBlock);
@@ -232,7 +240,7 @@ function tally(){save();
  $('tally').innerHTML=`<div><b>${hA} h</b>${esc(A)}</div><div><b>${hB} h</b>${esc(B)}</div><div><b>2 recommandés</b>au minimum</div><div><b>3 à 6 mois</b>avant la fin, en ordre de grandeur</div>`;
 }
 function renderWal(){
- $('walls').innerHTML=WAL.map(w=>`<div class="q"><div class="row"><label style="flex:1 1 8em">Pièce<input type="text" id="${w.id}-r" value="${esc(w.r)}"></label><label style="flex:1 1 8em">Mur<input type="text" id="${w.id}-n" value="${esc(w.n)}"></label><label>État<select id="${w.id}-p">${ETATS.map(([p,l])=>`<option value="${p}"${p===w.p?' selected':''}>${l}</option>`).join('')}</select></label></div><div class="row"><label>Au moins<input type="number" id="${w.id}-lo" value="${w.lo}" inputmode="decimal"></label><label>Au plus (m²)<input type="number" id="${w.id}-hi" value="${w.hi}" inputmode="decimal"></label><button type="button" class="del" data-w="${w.id}" aria-label="Retirer ce mur">Retirer</button></div></div>`).join('');
+ $('walls').innerHTML=`<div class="wh"><span>Pièce et mur</span><span>État</span><span>m² min</span><span>m² max</span><span></span></div>`+WAL.map(w=>`<div class="w"><input type="text" id="${w.id}-r" value="${esc(w.r)}" aria-label="Pièce"><input type="text" id="${w.id}-n" value="${esc(w.n)}" aria-label="Mur"><select id="${w.id}-p" aria-label="État">${ETATS.map(([p,l])=>`<option value="${p}"${p===w.p?' selected':''}>${l}</option>`).join('')}</select><input type="number" id="${w.id}-lo" value="${w.lo}" inputmode="decimal" aria-label="Surface au moins, m²"><input type="number" id="${w.id}-hi" value="${w.hi}" inputmode="decimal" aria-label="Surface au plus, m²"><button type="button" class="del x" data-w="${w.id}" aria-label="Retirer ce mur">×</button></div>`).join('');
 }
 function renderLev(){
  $('levers').innerHTML=LEV.map(l=>`<div class="q"><div class="row"><label style="flex:1 1 16em">Argument<input type="text" id="${l.id}-n" value="${l.n.replace(/"/g,'&quot;')}"></label></div><div class="row"><label>Au moins<input type="number" id="${l.id}-lo" value="${l.lo}" inputmode="decimal"></label><label>Au plus (%)<input type="number" id="${l.id}-hi" value="${l.hi}" inputmode="decimal"></label><span class="eq" id="${l.id}-eq"></span><button type="button" class="del" data-id="${l.id}" aria-label="Retirer cet argument">Retirer</button></div></div>`).join('');
