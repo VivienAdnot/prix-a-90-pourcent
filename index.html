@@ -25,7 +25,7 @@ p{margin:0 0 12px;max-width:66ch}
 .ladder b{font-size:clamp(30px,6vw,44px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums;grid-row:span 2}
 .ladder h3{margin:0}.ladder p{margin:0;font-size:15px;color:var(--mute)}
 .ladder .key b,.ladder .key h3{color:var(--red)}
-.odds div{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:12px;padding:10px 0;border-top:1px solid var(--rule);font-size:18px}
+.odds div{display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:12px;padding:8px 0;border-top:1px solid var(--rule);font-size:17px}
 .odds span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .odds .sure{color:var(--red)}
 .st{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 9em;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
@@ -306,7 +306,7 @@ function draw(){
  if(p0>=.05)odd.push(`<div><span>${ch(Math.max(1,Math.round(p0*10)))} de ne rien économiser : la retenue reste à 1 000 €</span><span>0 €</span></div>`);
  const hrs=STEPS.reduce((t,e)=>t+e.h*(e.w==='2'?2:1),0), g=CAP-a.ret;
  odd.push(`<div class="tot"><span>En moyenne, vous économisez</span><span style="color:var(--green)">${eur(g)}</span></div>`);
- odd.push(`<div class="sure"><span>En échange de : ${hrs} heures de démarches à vous deux, deux recommandés au moins, 3 à 6 mois de dossier ouvert. Rien à payer : la commission est gratuite.</span><span>${hrs} h</span></div>`);
+ odd.push(`<div class="sure"><span>En échange : 2 recommandés, 3 à 6 mois de dossier ouvert, et ces heures de démarches à vous deux (gratuit en argent)</span><span>${hrs} h</span></div>`);
  odd.push(`<div class="tot"><span>Soit, pour chaque heure de démarches</span><span>${hrs?eur(g/hrs):'—'}</span></div>`);
  odd.push(`<div><span>Votre seuil (question plus bas) : vous ne vous lanceriez pas pour moins de</span><span>${eur(a.cout)}</span></div>`);
  odd.push(`<div class="tot"><span>${g>=a.cout?'La commission vaut la peine, en moyenne':'La commission ne vaut pas la peine, en moyenne'}</span><span style="color:${g>=a.cout?'var(--green)':'var(--red)'}">${g>=a.cout?'oui':'non'}</span></div>`);
