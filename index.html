@@ -97,7 +97,7 @@ body{overflow:hidden}
 #walls .w [id$=-r]{grid-area:r}#walls .w [id$=-n]{grid-area:n}#walls .w select{grid-area:p}#walls .w [id$=-lo]{grid-area:lo}#walls .w [id$=-hi]{grid-area:hi}#walls .w .x{grid-area:x;padding:0;font-size:22px;width:44px;justify-self:end}
 #walls .w{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:'r n x' 'p lo hi'}
 #walls .wh{display:none}
-@media(min-width:640px){#walls .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 9em 5em 5em 44px;grid-template-areas:'r n p lo hi x'}#walls .wh{display:grid;grid-template-columns:minmax(0,1fr) 9em 5em 5em 44px;gap:6px;font-size:13px;color:var(--mute)}#walls .wh span:first-child{grid-column:span 1}}
+@media(min-width:640px){#walls .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 9em 5em 5em 44px;grid-template-areas:'r n p lo hi x'}#walls .wh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 9em 5em 5em 44px;gap:6px;font-size:13px;color:var(--mute)}}
 #walls .row{margin:6px 0;gap:8px 10px}
 #walls label{font-size:13px}
 #walls input[type=number]{width:5.2em}
@@ -240,7 +240,7 @@ function tally(){save();
  $('tally').innerHTML=`<div><b>${hA} h</b>${esc(A)}</div><div><b>${hB} h</b>${esc(B)}</div><div><b>2 recommandés</b>au minimum</div><div><b>3 à 6 mois</b>avant la fin, en ordre de grandeur</div>`;
 }
 function renderWal(){
- $('walls').innerHTML=`<div class="wh"><span>Pièce et mur</span><span>État</span><span>m² min</span><span>m² max</span><span></span></div>`+WAL.map(w=>`<div class="w"><input type="text" id="${w.id}-r" value="${esc(w.r)}" aria-label="Pièce"><input type="text" id="${w.id}-n" value="${esc(w.n)}" aria-label="Mur"><select id="${w.id}-p" aria-label="État">${ETATS.map(([p,l])=>`<option value="${p}"${p===w.p?' selected':''}>${l}</option>`).join('')}</select><input type="number" id="${w.id}-lo" value="${w.lo}" inputmode="decimal" aria-label="Surface au moins, m²"><input type="number" id="${w.id}-hi" value="${w.hi}" inputmode="decimal" aria-label="Surface au plus, m²"><button type="button" class="del x" data-w="${w.id}" aria-label="Retirer ce mur">×</button></div>`).join('');
+ $('walls').innerHTML=`<div class="wh"><span>Pièce</span><span>Mur</span><span>État</span><span>m² min</span><span>m² max</span><span></span></div>`+WAL.map(w=>`<div class="w"><input type="text" id="${w.id}-r" value="${esc(w.r)}" aria-label="Pièce"><input type="text" id="${w.id}-n" value="${esc(w.n)}" aria-label="Mur"><select id="${w.id}-p" aria-label="État">${ETATS.map(([p,l])=>`<option value="${p}"${p===w.p?' selected':''}>${l}</option>`).join('')}</select><input type="number" id="${w.id}-lo" value="${w.lo}" inputmode="decimal" aria-label="Surface au moins, m²"><input type="number" id="${w.id}-hi" value="${w.hi}" inputmode="decimal" aria-label="Surface au plus, m²"><button type="button" class="del x" data-w="${w.id}" aria-label="Retirer ce mur">×</button></div>`).join('');
 }
 function renderLev(){
  $('levers').innerHTML=LEV.map(l=>`<div class="q"><div class="row"><label style="flex:1 1 16em">Argument<input type="text" id="${l.id}-n" value="${l.n.replace(/"/g,'&quot;')}"></label></div><div class="row"><label>Au moins<input type="number" id="${l.id}-lo" value="${l.lo}" inputmode="decimal"></label><label>Au plus (%)<input type="number" id="${l.id}-hi" value="${l.hi}" inputmode="decimal"></label><span class="eq" id="${l.id}-eq"></span><button type="button" class="del" data-id="${l.id}" aria-label="Retirer cet argument">Retirer</button></div></div>`).join('');
