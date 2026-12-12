@@ -104,6 +104,20 @@ body{overflow:hidden}
 .calc{background:var(--panel);border-radius:8px;padding:4px 14px;margin-top:16px}
 .calc summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
+details.tip{border-top:1px solid var(--rule)}
+details.tip>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:9px 0;min-height:44px;cursor:pointer;font-size:17px}
+details.tip>summary::-webkit-details-marker{display:none}
+details.tip>summary>span:first-child::after{content:' ⓘ';color:var(--mute);font-size:13px}
+details.tip>summary>span:last-child{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details.tip>p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+details.lad>summary{grid-template-columns:max-content minmax(0,1fr);padding:7px 0}
+details.lad>summary b{font-size:clamp(26px,7vw,38px);line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+details.lad>summary>span:last-child{text-align:left;white-space:normal;font-weight:600}
+details.lad>summary>span::after{content:' ⓘ';color:var(--mute);font-size:13px;font-weight:400}
+details.lad.key>summary,details.lad.key b{color:var(--red)}
+details.why{margin-top:10px;border-bottom:1px solid var(--rule)}
+details.why>summary{grid-template-columns:1fr;color:var(--red);font-weight:600}
+details.why>summary>span:first-child{text-align:left;white-space:normal}
 </style>
 </head>
 <body>
@@ -116,10 +130,10 @@ body{overflow:hidden}
 
 <main class="deck" id="deck">
  <section class="slide" data-t="Le résultat">
-  <h1>Jusqu'où descendre sous les 1&nbsp;000&nbsp;€&nbsp;?</h1>
-  <p class="mute">L'agence garde 1 000 € sur le dépôt (le devis de départ était de 1 500 €). Glissez vers la droite pour répondre ; les chiffres du haut suivent.</p>
+  <h1>Jusqu'où descendre&nbsp;?</h1>
+  <p class="mute">L'agence garde 1 000 € sur le dépôt (devis de départ : 1 500 €). Touchez une ligne pour l'expliquer ; glissez vers la droite pour répondre.</p>
   <div class="ladder" id="ladder"></div>
-  <div class="rule" id="out-rule"></div>
+  <details class="tip why"><summary><span id="why-t"></span></summary><p id="out-rule"></p></details>
   <p id="out-why"></p>
  </section>
  <section class="slide" data-t="Commission ou pas">
@@ -299,7 +313,7 @@ function draw(){
   ['',eur(a.juste),'Le prix juste','Ce que coûte la remise en peinture, moins vos arguments, selon vos réponses.'],
   ['',eur(CAP),'Ce que demande l\'agence','Le montant à battre. Il ne peut que baisser.']];
  $('k-stop').textContent=eur(stop);$('k-best').textContent=eur(r.best);$('k-fair').textContent=eur(a.juste);
- $('ladder').innerHTML=lad.map(([c,n,t,d])=>`<div class="${c}"><b>${n}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
+ $('ladder').innerHTML=lad.map(([c,n,t,d])=>`<details class="tip lad ${c}"><summary><b>${n}</b><span>${t}</span></summary><p>${d}</p></details>`).join('');
  const rts=r.raw.map((x,i)=>r.F[i]-x.cout).sort((x,y)=>x-y), gain=q=>Math.max(0,Math.round((CAP-rts[Math.floor(q*N)])/10)*10);
  // Trois lignes séparées qui font 10 sur 10 (assez / un peu / rien), plus le meilleur cas à part.
  const gs=r.raw.map((x,i)=>CAP-(r.F[i]-x.cout)), T=a.cout, S90=[...gs].sort((x,y)=>x-y)[Math.floor(.9*N)], r10=x=>Math.round(x/10)*10;
@@ -307,21 +321,21 @@ function draw(){
  const pr=sets.map(x=>x.length/N*10), fl=pr.map(Math.floor); let left=10-fl.reduce((t,x)=>t+x,0);
  pr.map((x,i)=>[x-fl[i],i]).sort((u,w)=>w[0]-u[0]).forEach(([,i])=>{if(left>0){fl[i]++;left--}});
  const sc=k=>k===0?'moins de 1 sur 10':k===1?'1 chance sur 10':k+' chances sur 10';
- const odd=[];
- odd.push(`<div><span>Gagner assez pour que ça vaille la peine : ${eur(r10(T))} ou plus (votre seuil)</span><span style="color:var(--green)">${sc(fl[0])}</span></div>`);
- odd.push(`<div><span>Gagner un peu : moins de ${eur(r10(T))}</span><span>${sc(fl[1])}</span></div>`);
- odd.push(`<div><span>Ne rien gagner : la retenue reste à 1 000 €, mais sans rien perdre en argent</span><span>${sc(fl[2])}</span></div>`);
- const hrs=STEPS.reduce((t,e)=>t+e.h*(e.w==='2'?2:1),0), g=CAP-a.ret;
- odd.push(`<div class="tot"><span>En moyenne, vous économisez</span><span style="color:var(--green)">${eur(g)}</span></div>`);
- odd.push(`<div class="sure"><span>En échange : 2 recommandés, 3 à 6 mois de dossier ouvert, et ces heures de démarches à vous deux (gratuit en argent)</span><span>${hrs} h</span></div>`);
- odd.push(`<div class="tot"><span>Soit, pour chaque heure de démarches</span><span>${hrs?eur(g/hrs):'—'}</span></div>`);
- odd.push(`<div><span>Votre seuil (question plus bas) : vous ne vous lanceriez pas pour moins de</span><span>${eur(a.cout)}</span></div>`);
- odd.push(`<div class="tot"><span>${g>=a.cout?'La commission vaut la peine, en moyenne':'La commission ne vaut pas la peine, en moyenne'}</span><span style="color:${g>=a.cout?'var(--green)':'var(--red)'}">${g>=a.cout?'oui':'non'}</span></div>`);
+ const hrs=STEPS.reduce((t,e)=>t+e.h*(e.w==='2'?2:1),0), g=CAP-a.ret, worth=g>=a.cout;
+ const tip=(l,v,d,st)=>`<details class="tip"><summary><span>${l}</span><span${st?` style="${st}"`:''}>${v}</span></summary><p>${d}</p></details>`;
+ const odd=[
+  tip(`Gagner assez (${eur(r10(T))} ou plus)`,sc(fl[0]),`Assez pour que les démarches vaillent la peine, d'après votre seuil (écran « Votre seuil »).`,'color:var(--green)'),
+  tip('Gagner un peu',sc(fl[1]),`La retenue baisse, mais de moins de ${eur(r10(T))} : pas assez pour valoir les démarches.`),
+  tip('Ne rien gagner',sc(fl[2]),`L'agence garde 1 000 € : la remise en peinture les vaut, ou elle ne suit pas l'avis. Vous ne perdez rien en argent : la commission est gratuite.`),
+  tip('En moyenne, vous gagnez',eur(g),`La retenue tomberait en moyenne à ${eur(a.ret)} au lieu de 1 000 €.`,'color:var(--green)'),
+  tip('En échange, à coup sûr',`${hrs} h`,`Deux recommandés au moins, 3 à 6 mois de dossier ouvert, ${hrs} heures de démarches à vous deux (détail : écran « La commission »). Soit environ ${hrs?eur(g/hrs):'—'} gagnés par heure.`,'color:var(--red)'),
+  tip('Ça vaut la peine ?',worth?'oui':'non',`En moyenne vous gagnez ${eur(g)} ; votre seuil pour vous lancer est d'environ ${eur(a.cout)}.`,`color:${worth?'var(--green)':'var(--red)'}`)];
  $('odds').innerHTML=odd.join('');
  const pBelow=r.raw.filter((x,i)=>r.F[i]-x.cout<stop).length/N, need=Math.max(0,Math.round((stop-a.cout)/10)*10);
  $('out-rule').innerHTML=nowOk
-  ? `<strong>Pourquoi accepter les 1 000 € tout de suite ?</strong> La commission ferait baisser la retenue dans ${Math.round(pBelow*10)} cas sur 10, mais presque jamais d'assez pour atteindre votre seuil (environ ${eur(a.cout)} gagnés pour que les démarches vaillent la peine).`
-  : `<strong>Pourquoi ${eur(stop)} et pas moins ?</strong> La commission ferait mieux que ${eur(stop)} dans ${Math.round(pBelow*10)} cas sur 10. Mais pour atteindre votre seuil (environ ${eur(a.cout)} gagnés pour que les démarches vaillent la peine), elle devrait descendre vers ${eur(need)}, et cela n'arrive qu'une fois sur 10.`;
+  ? `La commission ferait baisser la retenue dans ${Math.round(pBelow*10)} cas sur 10, mais presque jamais d'assez pour atteindre votre seuil (environ ${eur(a.cout)} gagnés pour que les démarches vaillent la peine).`
+  : `La commission ferait mieux que ${eur(stop)} dans ${Math.round(pBelow*10)} cas sur 10. Mais pour atteindre votre seuil (environ ${eur(a.cout)} gagnés pour que les démarches vaillent la peine), elle devrait descendre vers ${eur(need)}, et cela n'arrive qu'une fois sur 10.`;
+ $('why-t').textContent=nowOk?'Pourquoi accepter les 1 000 € tout de suite ?':`Pourquoi ${eur(stop)} et pas moins ?`;
  const pWin=r.F.filter(x=>x<CAP).length/N;
  $('out-why').textContent='';
  // En face des 1 000 €
