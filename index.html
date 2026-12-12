@@ -112,7 +112,7 @@ details p{font-size:16px}
   <details>
    <summary>Le détail du calcul</summary>
    <p>Surface à repeindre = la somme des murs abîmés (un mur « peut-être » compte une fois sur deux) ; ou, si les pièces doivent être repeintes en entier, tous les murs de chaque pièce qui a au moins un mur abîmé. Montant des murs = surface × prix au m² choisi au curseur. Montant défendable = montant des murs × (1 − la somme de vos arguments, en %). Si l'agence suit l'avis de la commission, la retenue devient ce montant, sans dépasser 1 000 € ; sinon elle reste à 1 000 € et l'on s'arrête là.</p>
-   <p>En argent, la retenue ne dépasse jamais 1 000 €. Les démarches, elles, ont un prix en temps et en tranquillité, converti en euros par votre dernière réponse. On compare donc : accepter une offre (son montant) ou aller en commission (la retenue finale plus la valeur des démarches).</p>
+   <p>En argent, la retenue ne dépasse jamais 1 000 €, et la commission ne coûte rien. Mais elle demande des heures de démarches et des mois de dossier ouvert. Votre seuil (la dernière question) dit combien il faudrait gagner pour que ça vaille la peine. On compare donc : accepter une offre, ou aller en commission et gagner assez pour dépasser votre seuil.</p>
    <p>Le calcul rejoue 10 000 fois la situation, en prenant à chaque fois des valeurs plausibles dans vos fourchettes (courbe en cloche centrée sur le milieu, 90 % de chances dans la fourchette ; pour les démarches, une courbe asymétrique qui ne descend jamais sous zéro). Le montant affiché en rouge est le 10ᵉ centile du coût du chemin « commission » : dans 9 cas sur 10, ce chemin coûte plus que lui. D'après D. Hubbard, <em>How to Measure Anything</em>, chap. 5 à 7. Les nombres aléatoires sont fixés : mêmes réponses, même résultat.</p>
    <p>Pour régler une fourchette, la méthode de Hubbard : préférez-vous gagner 100 € si la vraie valeur tombe dans votre fourchette, ou gagner 100 € avec 9 chances sur 10 ? Si vous préférez les 9 chances sur 10, la fourchette est trop étroite. Pour un oui/non, même chose avec votre pourcentage de certitude.</p>
    <p>Repères du dossier : le premier devis faisait environ 35 m² pour 1 500 €, soit environ 43 €/m² ; le second, 1 000 € « juste les murs abîmés », n'est pas détaillé et vient sans photos. Une tentative amiable est obligatoire avant tout tribunal sous 5 000 € (art. 750-1 du code de procédure civile). La commission de conciliation est gratuite et son avis n'oblige personne. Les 1 000 € sont un plafond de fait, pas de droit.</p>
@@ -136,9 +136,9 @@ const Q=[
  {id:'piece',st:'1. Les murs',walls:1,t:'Faudra-t-il repeindre les pièces abîmées en entier ?',d:'Débattable : un mur repeint seul peut jurer avec les autres, mais tous les murs ne sont pas abîmés. Si oui, on compte tous les murs de chaque pièce qui a au moins un mur abîmé, intacts compris.',type:'p',yes:0,c:70},
  {id:'prix',t:'Prix pour repeindre un m² de mur',d:'Le premier devis implique environ 43 €/m². Trois devis d\'artisans peuvent le faire baisser : réglez le curseur sur le prix que vous pensez obtenir.',type:'s',u:'€/m²',min:15,max:60,v:43},
  {id:'suit',st:'3. La commission et vous',t:'L\'agence suivra-t-elle l\'avis de la commission ?',d:'L\'avis n\'oblige pas. Si elle ne le suit pas, la retenue reste à 1 000 € et vous vous arrêtez là.',type:'p',yes:1,c:90},
- {id:'cout',t:'Combien ça vaut, pour vous, de ne pas vous embêter à aller jusqu\'en commission ?',d:'Relisez d\'abord « Ce que veut dire aller en commission », plus haut : les heures, qui les fait, les mois. Ce n\'est pas un frais : la commission est gratuite, sans avocat. Posez-vous la question : jusqu\'à combien d\'euros en plus seriez-vous prêts à payer pour que l\'histoire s\'arrête aujourd\'hui ? Chacun peut répondre de son côté : les réponses ne seront pas les mêmes.',type:'r',u:'€',lo:150,hi:800}
+ {id:'cout',t:'Pour combien d\'euros économisés feriez-vous tout ça ?',d:'Relisez les étapes plus haut : les heures, les recommandés, les mois. En dessous de quelle somme gagnée diriez-vous « ça ne vaut pas le coup, on accepte et on oublie » ? Rien ne sort de votre poche : c\'est votre seuil. Chacun peut répondre de son côté, les réponses ne seront pas les mêmes.',type:'r',u:'€',lo:150,hi:800}
 ];
-const NAMES={piece:'Pièces entières ou non',suit:'L\'agence suit l\'avis',cout:'Ne pas aller en commission'};
+const NAMES={piece:'Pièces entières ou non',suit:'L\'agence suit l\'avis',cout:'Votre seuil pour se lancer'};
 // Les murs, un par un. État : probabilité qu'il soit abîmé. Surfaces = estimations à remplacer.
 const ETATS=[[100,'Abîmé'],[75,'Probablement abîmé'],[50,'Peut-être'],[25,'Probablement pas'],[0,'Intact']];
 let WAL=[['Salon','Mur 1',100,6,9],['Salon','Mur 2',100,6,9],['Salon','Mur 3',0,4,6],['Salon','Mur 4',0,4,6],['Chambre','Mur 1',100,5,7],['Chambre','Mur 2',50,5,7],['Chambre','Mur 3',0,3,5],['Chambre','Mur 4',0,3,5]].map(([r,n,p,lo,hi],i)=>({id:'W'+i,r,n,p,lo,hi})),WID=8;
@@ -242,17 +242,19 @@ function draw(){
  const p0=rts.filter(x=>x>=CAP-5).length/N, ch=k=>k===1?'1 chance sur 10':`${k} chances sur 10`;
  const odd=[[1,gain(.1)],[3,gain(.3)],[5,gain(.5)]].filter(([k,g])=>g>0).map(([k,g])=>`<div><span>${ch(k)} d'économiser au moins</span><span>${eur(g)}</span></div>`);
  if(p0>=.05)odd.push(`<div><span>${ch(Math.max(1,Math.round(p0*10)))} de ne rien économiser : la retenue reste à 1 000 €</span><span>0 €</span></div>`);
- odd.push(`<div><span>En moyenne, vous économisez</span><span>${eur(CAP-a.ret)}</span></div>`);
- odd.push(`<div class="sure"><span>Mais à coup sûr, vous payez en démarches (le prix que vous leur avez donné plus bas)</span><span>− ${eur(a.cout)}</span></div>`);
- const net=CAP-a.ret-a.cout;
- odd.push(`<div class="tot"><span>Bilan moyen de la commission</span><span style="color:${net<0?'var(--red)':'var(--blue)'}">${net<0?'− ':'+ '}${eur(Math.abs(net))}</span></div>`);
+ const hrs=STEPS.reduce((t,e)=>t+e.h*(e.w==='2'?2:1),0), g=CAP-a.ret;
+ odd.push(`<div class="tot"><span>En moyenne, vous économisez</span><span>${eur(g)}</span></div>`);
+ odd.push(`<div class="sure"><span>En échange de : ${hrs} heures de démarches à vous deux, deux recommandés au moins, 3 à 6 mois de dossier ouvert. Rien à payer : la commission est gratuite.</span><span>${hrs} h</span></div>`);
+ odd.push(`<div class="tot"><span>Soit, pour chaque heure de démarches</span><span>${hrs?eur(g/hrs):'—'}</span></div>`);
+ odd.push(`<div><span>Votre seuil (question plus bas) : vous ne vous lanceriez pas pour moins de</span><span>${eur(a.cout)}</span></div>`);
+ odd.push(`<div class="tot"><span>${g>=a.cout?'La commission vaut la peine, en moyenne':'La commission ne vaut pas la peine, en moyenne'}</span><span style="color:${g>=a.cout?'var(--blue)':'var(--red)'}">${g>=a.cout?'oui':'non'}</span></div>`);
  $('odds').innerHTML=odd.join('');
  const pBelow=r.raw.filter((x,i)=>r.F[i]-x.cout<stop).length/N, need=Math.max(0,Math.round((stop-a.cout)/10)*10);
  $('out-rule').innerHTML=nowOk
-  ? `<strong>Pourquoi accepter les 1 000 € tout de suite ?</strong> La commission ferait baisser la retenue dans ${Math.round(pBelow*10)} cas sur 10, mais presque jamais d'assez pour valoir les mois de courriers et de rendez-vous, qui valent pour vous environ ${eur(a.cout)}.`
-  : `<strong>Pourquoi ${eur(stop)} et pas moins ?</strong> La commission ferait mieux que ${eur(stop)} dans ${Math.round(pBelow*10)} cas sur 10. Mais pour valoir les mois de courriers et de rendez-vous (environ ${eur(a.cout)} pour vous), elle devrait descendre vers ${eur(need)}, et cela n'arrive qu'une fois sur 10.`;
+  ? `<strong>Pourquoi accepter les 1 000 € tout de suite ?</strong> La commission ferait baisser la retenue dans ${Math.round(pBelow*10)} cas sur 10, mais presque jamais d'assez pour atteindre votre seuil (environ ${eur(a.cout)} gagnés pour que les démarches vaillent la peine).`
+  : `<strong>Pourquoi ${eur(stop)} et pas moins ?</strong> La commission ferait mieux que ${eur(stop)} dans ${Math.round(pBelow*10)} cas sur 10. Mais pour atteindre votre seuil (environ ${eur(a.cout)} gagnés pour que les démarches vaillent la peine), elle devrait descendre vers ${eur(need)}, et cela n'arrive qu'une fois sur 10.`;
  const pWin=r.F.filter(x=>x<CAP).length/N;
- $('out-why').textContent=`Aller en commission ne coûte rien en frais. En moyenne, la retenue tomberait à ${eur(a.ret)} au lieu de 1 000 €, soit ${eur(CAP-a.ret)} de gagnés, pour des démarches qui valent pour vous ${eur(a.cout)}. Tout compris, la commission vaut mieux qu'accepter les 1 000 € dans ${Math.round(pWin*10)} cas sur 10.`;
+ $('out-why').textContent='';
  // En face des 1 000 €
  const sure=WAL.filter(w=>w.p===100).reduce((t,w)=>t+(w.lo+w.hi)/2,0);
  $('walls-eq').textContent=`Murs sûrement abîmés : environ ${Math.round(sure)} m². Surface moyenne repeinte, toutes réponses comprises : ${Math.round(a.surf)} m².`;
@@ -282,14 +284,14 @@ function draw(){
 renderSteps();renderWal();renderLev();tally();
 document.addEventListener('input',e=>{if(!e.target.matches('input'))return;
  if(e.target.id==='pA'||e.target.id==='pB'){const w=STEPS.map(x=>$(x.id+'-w').value),h=STEPS.map(x=>$(x.id+'-h').value);renderSteps();STEPS.forEach((x,i)=>{$(x.id+'-w').value=w[i];$(x.id+'-h').value=h[i]});tally();return}
- if(e.target.id.startsWith('E')){tally();return}
+ if(e.target.id.startsWith('E')){tally();draw();return}
  draw()});
 document.addEventListener('click',e=>{
  if(e.target.id==='lev-add'){read();LEV.push({id:'L'+(LID++),n:'Nouvel argument',lo:0,hi:10});renderLev();draw();$(LEV[LEV.length-1].id+'-n').select()}
  if(e.target.id==='wall-add'){read();const last=WAL[WAL.length-1];WAL.push({id:'W'+(WID++),r:last?last.r:'Pièce',n:'Nouveau mur',p:100,lo:4,hi:7});renderWal();draw();$(WAL[WAL.length-1].id+'-n').select()}
  const d=e.target.closest('.del');if(d&&d.dataset.id){read();LEV=LEV.filter(l=>l.id!==d.dataset.id);renderLev();draw()}
  if(d&&d.dataset.w){read();WAL=WAL.filter(w=>w.id!==d.dataset.w);renderWal();draw()}});
-document.addEventListener('change',e=>{if(!e.target.matches('select'))return;if(e.target.id.startsWith('E'))tally();else draw()});
+document.addEventListener('change',e=>{if(!e.target.matches('select'))return;if(e.target.id.startsWith('E'))tally();draw()});
 document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;
  for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);draw()});
 draw();
