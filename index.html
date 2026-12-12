@@ -34,6 +34,7 @@ p{margin:0 0 12px;max-width:66ch}
 @media(max-width:560px){.st{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st p{grid-column:1/-1}}
 .tally{display:flex;flex-wrap:wrap;gap:12px 32px;padding:14px 0;border-top:2px solid var(--ink);font-size:18px}
 .tally b{font-size:clamp(26px,5vw,36px);color:var(--red);display:block;line-height:1.1}
+.save{background:var(--panel);border-radius:8px;padding:10px 16px;margin:12px 0}.save p{margin:0}
 .rule{border-left:4px solid var(--red);padding:8px 0 8px 16px;font-size:19px;margin:14px 0}
 .step{font-size:15px;color:var(--blue);font-weight:600;margin:0 0 2px}
 .q{border-top:1px solid var(--rule);padding:22px 0}
@@ -77,7 +78,7 @@ details p{font-size:16px}
 <section class="band" style="padding-top:0">
  <div class="wrap">
   <h2>Ce que veut dire « aller en commission »</h2>
-  <p>Les étapes, une par une, et qui s'en charge. Les durées sont des ordres de grandeur : corrigez-les. Les prénoms ne sont ni enregistrés ni envoyés.</p>
+  <p>Les étapes, une par une, et qui s'en charge. Les durées sont des ordres de grandeur : corrigez-les. Les prénoms restent sur cet appareil et ne partent jamais dans un lien.</p>
   <div class="row"><label>Vous êtes<input type="text" id="pA" value="Personne A"></label><label>et<input type="text" id="pB" value="Personne B"></label></div>
   <div id="steps"></div>
   <div class="tally" id="tally"></div>
@@ -98,7 +99,8 @@ details p{font-size:16px}
 <section class="band" style="padding-top:0">
  <div class="wrap" id="questions">
   <h2>Vos réponses</h2>
-  <p>Pour chaque chiffre, donnez un minimum et un maximum : une fourchette assez large pour que la vraie valeur tombe dedans presque à coup sûr, 9 fois sur 10. Les valeurs déjà remplies sont des estimations de départ ; remplacez-les par les vôtres. Rien n'est enregistré.</p>
+  <p>Pour chaque chiffre, donnez un minimum et un maximum : une fourchette assez large pour que la vraie valeur tombe dedans presque à coup sûr, 9 fois sur 10. Les valeurs déjà remplies sont des estimations de départ ; remplacez-les par les vôtres.</p>
+  <div class="save"><p class="mute" id="save-msg">Vos réponses sont gardées sur cet appareil, dans ce navigateur. Rien n'est envoyé nulle part.</p><div class="row"><button type="button" class="add" id="save-link">Copier un lien avec mes réponses</button><button type="button" class="del" id="save-reset">Revenir aux valeurs de départ</button></div></div>
  </div>
 </section>
 
@@ -172,7 +174,7 @@ function renderSteps(){
  const A=esc($('pA').value||'Personne A'),B=esc($('pB').value||'Personne B');
  $('steps').innerHTML=STEPS.map(e=>`<div class="st"><p>${e.t}<small>${e.d}</small></p><label>Heures<input type="number" id="${e.id}-h" value="${e.h}" min="0" inputmode="decimal"></label><label>Qui<select id="${e.id}-w"><option value="A"${e.w==='A'?' selected':''}>${A}</option><option value="B"${e.w==='B'?' selected':''}>${B}</option><option value="2"${e.w==='2'?' selected':''}>Les deux</option></select></label></div>`).join('');
 }
-function tally(){
+function tally(){save();
  for(const e of STEPS){e.h=Math.max(0,num(e.id+'-h')||0);e.w=$(e.id+'-w').value}
  const A=$('pA').value||'Personne A',B=$('pB').value||'Personne B';
  const hA=STEPS.reduce((t,e)=>t+(e.w!=='B'?e.h:0),0),hB=STEPS.reduce((t,e)=>t+(e.w!=='A'?e.h:0),0);
@@ -223,7 +225,7 @@ const quant=(arr,x)=>{const t=[...arr].sort((a,b)=>a-b);return t[Math.floor(x*(t
 const bar=(l,x,len,top,col,sign,cls)=>`<div class="${cls||''}"><span>${l}</span><span class="b"><em style="left:${(x/top*100).toFixed(1)}%;width:${Math.max(.4,len/top*100).toFixed(1)}%;background:${col}"></em></span><span class="n">${sign||''}${eur(len)}</span></div>`;
 
 function draw(){
- const v=read(), r=sim(v), a=r.A;
+ const v=read(), r=sim(v), a=r.A;save();
  for(const q of Q){
   if(q.type==='p'){const c=num(q.id+'-c');$(q.id+'-cv').textContent=`${c} % (${SURE(c)})`}
   if(q.type==='s'){$(q.id+'-sv').textContent=`${v[q.id]} €/m²`;$(q.id+'-eq').textContent=`à ce prix, 1 000 € paient ${Math.round(CAP/v[q.id])} m²`}
@@ -281,7 +283,42 @@ function draw(){
   :`Si vous ne devez préciser qu'une chose : <strong>${NM[best.k].toLowerCase()}</strong>. Selon sa vraie valeur, le montant à accepter va de ${eur(best.a)} à ${eur(best.b)}.`;
 }
 
-renderSteps();renderWal();renderLev();tally();
+// Sauvegarde : sur cet appareil (localStorage), ou dans un lien (#r=…) sans les prénoms.
+const KEY='prix-a-90-v1', DEF=JSON.stringify({W:WAL,L:LEV,E:STEPS});
+function snap(names){
+ read();for(const e of STEPS){e.h=Math.max(0,num(e.id+'-h')||0);e.w=$(e.id+'-w').value}
+ const q={};for(const x of Q){if(x.type==='r')q[x.id]=[num(x.id+'-lo'),num(x.id+'-hi')];if(x.type==='s')q[x.id]=num(x.id);if(x.type==='p')q[x.id]=[$(x.id+'-oui').getAttribute('aria-pressed')==='true',num(x.id+'-c')]}
+ const st={W:WAL,L:LEV,E:STEPS.map(e=>({id:e.id,h:e.h,w:e.w})),Q:q};
+ if(names){st.A=$('pA').value;st.B=$('pB').value}
+ return st;
+}
+function apply(st){
+ if(!st||typeof st!=='object')return;
+ if(Array.isArray(st.W)){WAL=st.W.filter(w=>w&&w.id).map(w=>({id:String(w.id),r:String(w.r||'Pièce'),n:String(w.n||'Mur'),p:+w.p||0,lo:+w.lo||0,hi:+w.hi||0}));WID=WAL.reduce((m,w)=>Math.max(m,+w.id.slice(1)+1||0),WID)}
+ if(Array.isArray(st.L)){LEV=st.L.filter(l=>l&&l.id).map(l=>({id:String(l.id),n:String(l.n||'Argument'),lo:+l.lo||0,hi:+l.hi||0}));LID=LEV.reduce((m,l)=>Math.max(m,+l.id.slice(1)+1||0),LID)}
+ if(Array.isArray(st.E))for(const x of st.E){const e=STEPS.find(y=>y.id===x.id);if(e){e.h=+x.h||0;e.w=['A','B','2'].includes(x.w)?x.w:e.w}}
+ if(typeof st.A==='string')$('pA').value=st.A;if(typeof st.B==='string')$('pB').value=st.B;
+ renderSteps();renderWal();renderLev();
+ const q=st.Q||{};for(const x of Q){const v=q[x.id];if(v==null)continue;
+  if(x.type==='r'&&Array.isArray(v)){$(x.id+'-lo').value=v[0];$(x.id+'-hi').value=v[1]}
+  if(x.type==='s')$(x.id).value=v;
+  if(x.type==='p'&&Array.isArray(v)){$(x.id+'-oui').setAttribute('aria-pressed',!!v[0]);$(x.id+'-non').setAttribute('aria-pressed',!v[0]);$(x.id+'-c').value=v[1]}}
+}
+let loaded=false;
+function save(){if(!loaded)return;try{localStorage.setItem(KEY,JSON.stringify(snap(true)))}catch(e){}}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))), dec=t=>JSON.parse(decodeURIComponent(escape(atob(t))));
+renderSteps();renderWal();renderLev();
+try{
+ const h=location.hash.match(/^#r=(.+)$/);
+ if(h){apply(dec(h[1]));const own=JSON.parse(localStorage.getItem(KEY)||'{}');if(typeof own.A==='string')$('pA').value=own.A;if(typeof own.B==='string')$('pB').value=own.B;renderSteps();apply({E:dec(h[1]).E});$('save-msg').textContent='Réponses chargées depuis le lien reçu. Vos modifications sont gardées sur cet appareil.';history.replaceState(null,'',location.pathname)}
+ else{const own=localStorage.getItem(KEY);if(own){apply(JSON.parse(own));$('save-msg').textContent='Vos réponses précédentes sont revenues. Elles restent sur cet appareil ; rien n\'est envoyé.'}}
+}catch(e){}
+loaded=true;tally();
+$('save-link').addEventListener('click',async()=>{
+ const url=location.origin+location.pathname+'#r='+enc(snap(false));
+ try{await navigator.clipboard.writeText(url);$('save-msg').textContent='Lien copié. Il contient vos murs, vos arguments et vos réponses, sans les prénoms. Collez-le dans un message à l\'autre.'}
+ catch(e){$('save-msg').textContent='Copie impossible ici : sélectionnez le lien ci-dessous.';$('save-msg').insertAdjacentHTML('afterend',`<p style="overflow-wrap:anywhere;font-size:13px">${esc(url)}</p>`)}});
+$('save-reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.hash='';location.reload()});
 document.addEventListener('input',e=>{if(!e.target.matches('input'))return;
  if(e.target.id==='pA'||e.target.id==='pB'){const w=STEPS.map(x=>$(x.id+'-w').value),h=STEPS.map(x=>$(x.id+'-h').value);renderSteps();STEPS.forEach((x,i)=>{$(x.id+'-w').value=w[i];$(x.id+'-h').value=h[i]});tally();return}
  if(e.target.id.startsWith('E')){tally();draw();return}
