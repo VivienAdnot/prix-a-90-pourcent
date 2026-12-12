@@ -20,6 +20,11 @@ h3{font-size:19px;margin:0 0 4px;font-weight:600}
 p{margin:0 0 12px;max-width:66ch}
 .mute{color:var(--mute);font-size:15px}
 .price{font-size:clamp(60px,14vw,116px);line-height:1;font-weight:600;color:var(--red);margin:10px 0 8px;font-variant-numeric:tabular-nums}
+.ladder{margin:18px 0 6px}
+.ladder div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule)}
+.ladder b{font-size:clamp(30px,6vw,44px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums;grid-row:span 2}
+.ladder h3{margin:0}.ladder p{margin:0;font-size:15px;color:var(--mute)}
+.ladder .key b,.ladder .key h3{color:var(--red)}
 .rule{border-left:4px solid var(--red);padding:8px 0 8px 16px;font-size:19px;margin:14px 0}
 .step{font-size:15px;color:var(--blue);font-weight:600;margin:0 0 2px}
 .q{border-top:1px solid var(--rule);padding:22px 0}
@@ -52,7 +57,7 @@ details p{font-size:16px}
  <div class="wrap">
   <h1>Jusqu'où descendre sous les 1 000 € ?</h1>
   <p class="mute">Litige de fin de bail sur la peinture des murs. Le propriétaire est parti d'un devis de 1 500 €, puis l'agence a baissé à 1 000 € à garder sur le dépôt de garantie. C'est ce montant qu'il faut battre.</p>
-  <div class="price" id="out-price">…</div>
+  <div class="ladder" id="ladder"></div>
   <div class="rule" id="out-rule">Calcul en cours.</div>
   <p id="out-why"></p>
  </div>
@@ -150,7 +155,7 @@ function read(){
 
 // 10 000 situations plausibles ; une réponse peut être fixée (pour « ce qui compte le plus »).
 function sim(v,fix={}){
- const g=gen(7), F=new Float64Array(N), A={surf:0,base:0,juste:0,ret:0,cout:0};for(const l of LEV)A[l.id]=0;
+ const g=gen(7), F=new Float64Array(N), RT=new Float64Array(N), A={surf:0,base:0,juste:0,ret:0,cout:0};for(const l of LEV)A[l.id]=0;
  const c0=Math.max(1,v.cout[0]),c1=Math.max(c0+1,v.cout[1]);
  const d={piece:binaire(v.piece),suit:binaire(v.suit),cout:logn(c0,c1)};
  for(const l of LEV)d[l.id]=normale(...v[l.id]);
@@ -165,11 +170,11 @@ function sim(v,fix={}){
   const l=LEV.map(x=>Math.max(0,s[x.id])/100), tot=l.reduce((a,b)=>a+b,0), f=tot>1?1/tot:1;
   const juste=base*Math.max(0,1-tot), ret=s.suit?Math.min(juste,CAP):CAP;
   A.surf+=surf;A.base+=base;LEV.forEach((x,j)=>A[x.id]+=base*l[j]*f);A.juste+=juste;A.ret+=ret;A.cout+=s.cout;
-  F[i]=ret+s.cout; raw.push(s);
+  F[i]=ret+s.cout; RT[i]=ret; raw.push(s);
  }
  for(const k in A)A[k]/=N;
- const t=[...F].sort((a,b)=>a-b), q10=t[Math.floor(.1*N)];
- return {q10,stop:Math.min(CAP,q10),A,raw,F};
+ const t=[...F].sort((a,b)=>a-b), q10=t[Math.floor(.1*N)], rt=[...RT].sort((a,b)=>a-b);
+ return {q10,best:rt[Math.floor(.1*N)],stop:Math.min(CAP,q10),A,raw,F};
 }
 const quant=(arr,x)=>{const t=[...arr].sort((a,b)=>a-b);return t[Math.floor(x*(t.length-1))]};
 const bar=(l,x,len,top,col,sign,cls)=>`<div class="${cls||''}"><span>${l}</span><span class="b"><em style="left:${(x/top*100).toFixed(1)}%;width:${Math.max(.4,len/top*100).toFixed(1)}%;background:${col}"></em></span><span class="n">${sign||''}${eur(len)}</span></div>`;
@@ -184,7 +189,12 @@ function draw(){
  for(const l of LEV)$(l.id+'-eq').textContent=`soit ${eur(a.base*l.lo/100)} à ${eur(a.base*l.hi/100)} en moins`;
  // Résultat
  const stop=Math.floor(r.stop/10)*10, nowOk=r.q10>=CAP;
- $('out-price').textContent=eur(stop);
+ const lad=[
+  ['',eur(r.best),'Le mieux qu\'on puisse espérer','En allant en commission, la retenue ne descend à ce niveau qu\'une fois sur 10. Inutile de viser plus bas.'],
+  ['key',eur(stop),'Accepter sans hésiter','Toute offre à ce montant ou en dessous : on dit oui et on tourne la page.'],
+  ['',eur(a.juste),'Le prix juste','Ce que coûte la remise en peinture, moins vos arguments, selon vos réponses.'],
+  ['',eur(CAP),'Ce que demande l\'agence','Le montant à battre. Il ne peut que baisser.']];
+ $('ladder').innerHTML=lad.map(([c,n,t,d])=>`<div class="${c}"><b>${n}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
  $('out-rule').innerHTML=nowOk
   ? `<strong>Acceptez les 1 000 € maintenant.</strong> Ce que la commission ferait gagner ne vaut pas les mois de démarches, dans 9 cas sur 10.`
   : `<strong>Si l'agence propose ${eur(stop)} ou moins, acceptez et tournez la page.</strong> Dans 9 cas sur 10, la commission ne ferait pas mieux, une fois le temps des démarches compté.`;
