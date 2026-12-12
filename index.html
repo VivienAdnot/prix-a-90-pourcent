@@ -63,8 +63,8 @@ footer{font-size:14px;color:var(--mute)}
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>Ce que coûterait la bataille, en 10 000 scénarios</h2>
-  <p>Retenue finale plus le prix que vous donnez à des mois de courriers et de rendez-vous. La barre rouge est le prix d'arrêt ; le trait du milieu est le scénario médian.</p>
+  <h2>Ce que coûterait la commission, en 10 000 scénarios</h2>
+  <p>Retenue finale plus la valeur que vous donnez à des mois de courriers et de rendez-vous. Aucun frais : la commission est gratuite, et il n'y a pas d'avocat. La barre rouge est le prix d'arrêt ; le trait du milieu est le scénario médian.</p>
   <div class="strip" id="strip"></div>
   <p class="mute" id="strip-note"></p>
  </div>
@@ -89,7 +89,7 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band how">
  <div class="wrap">
   <h2>Comment le prix est calculé</h2>
-  <p>Surface abîmée = 2 murs du salon + 1 mur de chambre + le second mur de chambre s'il est abîmé. Montant justifié = surface × prix au m² × (1 − abattement). Si l'agence suit l'avis de la commission, la retenue devient ce montant, plafonné à 1 000 € ; sinon elle reste à 1 000 €, et l'on s'arrête là. Coût de la bataille = retenue finale + le coût que vous lui donnez en euros.</p>
+  <p>Surface abîmée = 2 murs du salon + 1 mur de chambre + le second mur de chambre s'il est abîmé. Montant justifié = surface × prix au m² × (1 − abattement). Si l'agence suit l'avis de la commission, la retenue devient ce montant, plafonné à 1 000 € ; sinon elle reste à 1 000 €, et l'on s'arrête là. Coût de la bataille = retenue finale + la valeur en euros que vous donnez au temps et à la charge des démarches. Aucun frais n'y entre : la commission est gratuite et il n'y a pas d'avocat.</p>
   <p><strong>Prix à 90 %</strong> = le prix tel que, dans 9 scénarios sur 10, se battre coûterait plus cher que de l'accepter. Plafonné à 1 000 €, la somme déjà retenue. Si l'agence propose ce prix ou moins, accepter est le bon choix 9 fois sur 10 : on accepte et on n'y revient pas.</p>
   <p>Repères du dossier : le premier devis faisait environ 35 m² pour 1 500 €, soit environ 43 €/m² ; le second devis, 1 000 € « juste les murs abîmés », n'est pas détaillé et vient sans photos. À 43 €/m², 1 000 € correspondent à environ 23 m². Une tentative amiable est obligatoire avant tout tribunal sous 5 000 € (art. 750-1 du code de procédure civile) ; la commission de conciliation est gratuite et son avis n'oblige personne. Les 1 000 € sont un plafond de fait, pas de droit.</p>
   <p class="mute">Méthode : fourchettes calibrées à 90 % et simulation, d'après D. Hubbard, <em>How to Measure Anything</em>, chap. 5 à 7. Tirages à graine fixe : mêmes réponses, même prix.</p>
@@ -114,7 +114,7 @@ const Q=[
  {id:'prix',t:'Quel prix au m² une commission jugerait-elle juste ?',d:'Peinture d\'un mur, fournitures et main-d\'œuvre. Le premier devis implique environ 43 €/m².',type:'r',u:'€/m²',lo:25,hi:45},
  {id:'abat',t:'Quelle part la commission retirerait-elle du montant ?',d:'Usure de deux ans d\'occupation, dégât des eaux au plafond après votre départ, devis non détaillé : tout ce qui réduit ce qui vous est imputable.',type:'r',u:'%',lo:0,hi:30},
  {id:'suit',t:'L\'agence suivra-t-elle l\'avis de la commission ?',d:'L\'avis n\'oblige pas. Si elle ne le suit pas, la retenue reste à 1 000 € et vous vous arrêtez.',type:'p',yes:'oui',c:60},
- {id:'cout',t:'Combien vaut, pour vous, ne pas mener cette bataille ?',d:'Des mois de courriers, de relances et de rendez-vous avec un nouveau-né. Quelle somme paieriez-vous pour que tout cela n\'existe pas ? Elle compte au même titre que la retenue.',type:'r',u:'€',lo:150,hi:800,log:1}
+ {id:'cout',t:'Combien vaut, pour vous, ne pas mener cette bataille ?',d:'Des mois de courriers, de relances et de rendez-vous avec un nouveau-né. Ce n\'est pas un frais (la commission est gratuite, sans avocat) : c\'est la somme que vous paieriez pour que tout cela n\'existe pas. Elle compte au même titre que la retenue.',type:'r',u:'€',lo:150,hi:800,log:1}
 ];
 const S={};
 
@@ -140,7 +140,7 @@ function read(){
 
 // Tirages : une variable peut être fixée (pour la tornade). Mêmes nombres aléatoires partout.
 function sim(v,fix={}){
- const g=gen(7), F=new Float64Array(N);
+ const g=gen(7), F=new Float64Array(N);let sc=0;
  const c0=Math.max(1,v.cout[0]),c1=Math.max(c0+1,v.cout[1]);
  const d={sal:normale(...v.sal),ch:normale(...v.ch),mur2:binaire(v.mur2),prix:normale(...v.prix),abat:normale(...v.abat),suit:binaire(v.suit),cout:logn(c0,c1)};
  const raw=[];
@@ -150,10 +150,10 @@ function sim(v,fix={}){
   const ab=Math.min(1,Math.max(0,s.abat/100));
   const juste=surf*Math.max(0,s.prix)*(1-ab);
   const ret=s.suit?Math.min(juste,CAP):CAP;
-  F[i]=ret+s.cout; raw.push(s);
+  F[i]=ret+s.cout; sc+=s.cout; raw.push(s);
  }
  const t=[...F].sort((a,b)=>a-b), q=x=>t[Math.min(N-1,Math.floor(x*N))];
- return {q10:q(.1),q50:q(.5),q90:q(.9),mean:t.reduce((a,b)=>a+b,0)/N,stop:Math.min(CAP,q(.1)),raw,F};
+ return {q10:q(.1),q50:q(.5),q90:q(.9),mean:t.reduce((a,b)=>a+b,0)/N,cout:sc/N,stop:Math.min(CAP,q(.1)),raw,F};
 }
 const quant=(arr,x)=>{const t=[...arr].sort((a,b)=>a-b);return t[Math.floor(x*(t.length-1))]};
 
@@ -178,7 +178,7 @@ function draw(){
   ? `<strong>Acceptez les 1 000 € maintenant et ne commencez pas.</strong> Même en comptant au plus bas, se battre coûterait plus cher que la retenue actuelle dans 9 scénarios sur 10.`
   : `<strong>Si l'agence propose ${eur(stop)} ou moins, on accepte et on arrête.</strong> À ce prix, accepter coûte moins que se battre dans 9 scénarios sur 10.`;
  const pWin=r.F.filter(x=>x<CAP).length/N;
- $('out-why').textContent=`Se battre coûte en moyenne ${eur(r.mean)}, bataille comprise, contre 1 000 € en acceptant tout de suite. La bataille ne fait mieux que les 1 000 € que dans ${Math.round(pWin*100)} scénarios sur 100.`;
+ $('out-why').textContent=`Aller en commission ne coûte aucun frais. En moyenne, la retenue finale tomberait à ${eur(r.mean-r.cout)} au lieu de 1 000 €, mais au prix de mois de démarches que vous estimez à ${eur(r.cout)} de temps et de tranquillité. Retenue et démarches additionnées, la commission ne bat les 1 000 € acceptés tout de suite que dans ${Math.round(pWin*100)} scénarios sur 100.`;
  // Bande
  const max=Math.max(1500,r.q90*1.1), pc=x=>Math.min(100,x/max*100).toFixed(2)+'%';
  $('strip').innerHTML=`<span class="box" style="left:${pc(r.q10)};width:calc(${pc(r.q90)} - ${pc(r.q10)})"></span>`+
