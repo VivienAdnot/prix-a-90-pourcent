@@ -178,7 +178,7 @@ function draw(){
   ? `<strong>Acceptez les 1 000 € maintenant et ne commencez pas.</strong> Même en comptant au plus bas, se battre coûterait plus cher que la retenue actuelle dans 9 scénarios sur 10.`
   : `<strong>Si l'agence propose ${eur(stop)} ou moins, on accepte et on arrête.</strong> À ce prix, accepter coûte moins que se battre dans 9 scénarios sur 10.`;
  const pWin=r.F.filter(x=>x<CAP).length/N;
- $('out-why').textContent=`Se battre coûte en moyenne ${eur(r.mean)}, bataille comprise, contre 1 000 € en acceptant tout de suite. Elle ne fait mieux que les 1 000 € que dans ${Math.round(pWin*100)} scénarios sur 100.`;
+ $('out-why').textContent=`Se battre coûte en moyenne ${eur(r.mean)}, bataille comprise, contre 1 000 € en acceptant tout de suite. La bataille ne fait mieux que les 1 000 € que dans ${Math.round(pWin*100)} scénarios sur 100.`;
  // Bande
  const max=Math.max(1500,r.q90*1.1), pc=x=>Math.min(100,x/max*100).toFixed(2)+'%';
  $('strip').innerHTML=`<span class="box" style="left:${pc(r.q10)};width:calc(${pc(r.q90)} - ${pc(r.q10)})"></span>`+
